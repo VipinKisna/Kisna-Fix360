@@ -1,0 +1,475 @@
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box d-flex align-items-center justify-content-between pb-3">
+        <h4 class="mb-0 font-size-18">Dashboard</h4>
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <ng-container>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboards</a>
+              </li>
+              <li class="breadcrumb-item active">Dashboard
+              </li>
+            </ng-container>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="card mini-stats-wid">
+        <div class="card-body">
+          <div class="d-flex">
+            <div class="flex-grow-1">
+              <div class="text-muted fw-medium" [ngClass]="getFilterClass(10)"><span style="color: white;"
+                  *ngIf="!openPeriod">All</span> <span style="color: white;" *ngIf="openPeriod">{{openPeriod |
+                  titlecase}}</span></div>
+              <p class="text-muted fw-medium">Open</p>
+              <h4 class="mb-0" (click)="redirectComplaints('10')">
+                <span [ngClass]="getStatusClass(10)">{{dashboardResponseModel?.TotalOpenComplaints}}</span>
+              </h4>
+            </div>
+
+            <div class="flex-shrink-0 align-self-center">
+              <ul class="list-inline font-size-20 contact-links mb-0" style="margin-top: -8px;">
+                <li class="list-inline-item">
+                  <div dropdown class="dropdown">
+                    <a dropdownToggle href="javascript:void(0);" class="dropdown-toggle card-drop px-2 show"
+                      aria-expanded="true">
+                      <i class="mdi mdi-dots-horizontal font-size-18"></i>
+                    </a>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end show"
+                      style="position: absolute; inset: 0px 0px auto auto; margin: 0px; transform: translate(0px, 31.25px);"
+                      placement="bottom-end">
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('today',10)">Today</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('week',10)">Week</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('month',10)">Month</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('year',10)">Year</a></li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <div class="mini-stat-icon avatar-sm rounded-circle bg-primary"><span class="avatar-title"><i
+                    class="bx bx-lock-open font-size-24"></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3">
+      <div class="card mini-stats-wid">
+        <div class="card-body">
+          <div class="d-flex">
+            <div class="flex-grow-1">
+              <div class="text-muted fw-medium" [ngClass]="getFilterClass(30)"> <span style="color: white;"
+                  *ngIf="!inprogressPeriod">All</span> <span style="color: white;" *ngIf="inprogressPeriod">
+                  {{inprogressPeriod | titlecase}}</span></div>
+              <p class="text-muted fw-medium"> In Progress </p>
+              <h4 class="mb-0" (click)="redirectComplaints('30')">
+                <span [ngClass]="getStatusClass(30)">{{dashboardResponseModel?.TotalInProgressComplaints}}</span>
+              </h4>
+            </div>
+            <div class="flex-shrink-0 align-self-center">
+              <ul class="list-inline font-size-20 contact-links mb-0" style="margin-top: -8px;">
+                <li class="list-inline-item">
+                  <div dropdown class="dropdown">
+                    <a dropdownToggle href="javascript:void(0);" class="dropdown-toggle card-drop px-2 show"
+                      aria-expanded="true">
+                      <i class="mdi mdi-dots-horizontal font-size-18"></i>
+                    </a>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end show"
+                      style="position: absolute; inset: 0px 0px auto auto; margin: 0px; transform: translate(0px, 31.25px);"
+                      placement="bottom-end">
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('today',30)">Today</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('week',30)">Week</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('month',30)">Month</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('year',30)">Year</a></li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <div class="mini-stat-icon avatar-sm rounded-circle bg-primary"><span class="avatar-title"><i
+                    class="bx bx-loader-alt font-size-24"></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3">
+      <div class="card mini-stats-wid">
+        <div class="card-body">
+          <div class="d-flex">
+            <div class="flex-grow-1">
+              <div class="text-muted fw-medium" [ngClass]="getFilterClass(20)"><span style="color: white;"
+                  *ngIf="!closePeriod">All</span> <span style="color: white;" *ngIf="closePeriod"> {{closePeriod |
+                  titlecase}}</span></div>
+              <p class="text-muted fw-medium"> Closed</p>
+              <h4 class="mb-0" (click)="redirectComplaints('20')">
+                <span [ngClass]="getStatusClass(20)">{{dashboardResponseModel?.TotalClosedComplaints}}</span>
+              </h4>
+            </div>
+            <div class="flex-shrink-0 align-self-center">
+              <ul class="list-inline font-size-20 contact-links mb-0" style="margin-top: -8px;">
+                <li class="list-inline-item">
+                  <div dropdown class="dropdown">
+                    <a dropdownToggle href="javascript:void(0);" class="dropdown-toggle card-drop px-2 show"
+                      aria-expanded="true">
+                      <i class="mdi mdi-dots-horizontal font-size-18"></i>
+                    </a>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end show"
+                      style="position: absolute; inset: 0px 0px auto auto; margin: 0px; transform: translate(0px, 31.25px);"
+                      placement="bottom-end">
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('today',20)">Today</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('week',20)">Week</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('month',20)">Month</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('year',20)">Year</a></li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <div class="mini-stat-icon avatar-sm rounded-circle bg-primary"><span class="avatar-title"><i
+                    class="bx bx-lock font-size-24"></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3">
+      <div class="card mini-stats-wid">
+        <div class="card-body">
+          <div class="d-flex">
+            <div class="flex-grow-1">
+              <div class="text-muted fw-medium" [ngClass]="getFilterClass(40)"><span *ngIf="!reopenPeriod"
+                  style="color: white;">All</span> <span style="color: white;" *ngIf="reopenPeriod">{{reopenPeriod |
+                  titlecase}}</span></div>
+              <p class="text-muted fw-medium">Reopen</p>
+              <h4 class="mb-0" (click)="redirectComplaints('40')">
+                <span [ngClass]="getStatusClass(10)">{{dashboardResponseModel?.TotalReopenComplaints}}</span>
+              </h4>
+            </div>
+            <div class="flex-shrink-0 align-self-center">
+              <ul class="list-inline font-size-20 contact-links mb-0" style="margin-top: -8px;">
+                <li class="list-inline-item">
+                  <div dropdown class="dropdown">
+                    <a dropdownToggle href="javascript:void(0);" class="dropdown-toggle card-drop px-2 show"
+                      aria-expanded="true">
+                      <i class="mdi mdi-dots-horizontal font-size-18"></i>
+                    </a>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end show"
+                      style="position: absolute; inset: 0px 0px auto auto; margin: 0px; transform: translate(0px, 31.25px);"
+                      placement="bottom-end">
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('today',40)">Today</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('week',40)">Week</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('month',40)">Month</a></li>
+                      <li><a href="javascript:void(0);" class="dropdown-item"
+                          (click)="selectDateRange('year',40)">Year</a></li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <div class="mini-stat-icon avatar-sm rounded-circle bg-primary"><span class="avatar-title"><i
+                    class="bx bx-lock-open font-size-24"></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row">
+    <div class="col-lg-3" *ngIf="dashboardResponseModel?.IsEmployee">
+      <div class="card mini-stats-wid">
+        <div class="card-body">
+          <div class="d-flex">
+            <div class="flex-grow-1">
+              <p class="text-muted fw-medium">Users</p>
+              <h4 class="mb-0" (click)="navigateToUser()">
+                <span [ngClass]="getStatusClass(50)">{{dashboardResponseModel?.TotalUsers}}
+                </span>
+              </h4>
+            </div>
+            <div class="flex-shrink-0 align-self-center">
+              <div class="mini-stat-icon avatar-sm rounded-circle bg-primary"><span class="avatar-title"><i
+                    class="bx bx-user-circle Total users font-size-24"></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="row">
+            <div class="d-flex justify-content-between">
+              <h4 class="card-title mb-4">Complaints Summury</h4>
+
+              <div class="col-lg-2">
+                <ng-select class="" [clearable]="false" [items]="yearList" bindLabel="Text" bindValue="Value"
+                  name="Groups" [(ngModel)]="selectedYear" (change)="changeYear($event)">
+
+                </ng-select>
+              </div>
+            </div>
+          </div>
+          <apx-chart class="apex-charts" dir="ltr" [series]="basicColumChart.series" [chart]="basicColumChart.chart"
+            [plotOptions]="basicColumChart.plotOptions" [yaxis]="basicColumChart.yaxis" [grid]="basicColumChart.grid"
+            [stroke]="basicColumChart.stroke" [dataLabels]="basicColumChart.dataLabels" [xaxis]="basicColumChart.xaxis"
+            [colors]="basicColumChart.colors" [fill]="basicColumChart.fill">
+          </apx-chart>
+        </div>
+      </div>
+      <!--end card-->
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="row">
+            <div class="d-flex justify-content-between">
+              <h4 class="card-title mb-4">Complaint Volumes</h4>
+
+
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Department</th>
+                    <th>Total Count</th>
+                    <th>Open</th>
+                    <th>Closed</th>
+                    <th>Inprogress</th>
+                    <th>Reopen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let complaint of complaintVolumes  let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ complaint.ClassificationName }}</td>
+                    <td>{{ complaint.TotalCount }}</td>
+                    <td>{{ complaint.OpenCount }}</td>
+                    <td>{{ complaint.ClosedCount }}</td>
+                    <td>{{ complaint.InprogressCount }}</td>
+                    <td>{{ complaint.ReopenCount }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td style="  background-color: rgba(40, 197, 12, 0.612)  !important;" colspan="2"
+                      class="text-center"><strong>Total</strong></td>
+                    <td style="  background-color: rgba(40, 197, 12, 0.612)  !important;"><strong>{{ totals?.TotalCount
+                        }}</strong></td>
+                    <td style="  background-color: rgba(40, 197, 12, 0.612)  !important;"><strong>{{ totals?.OpenCount
+                        }}</strong></td>
+                    <td style="  background-color: rgba(40, 197, 12, 0.612)  !important;"><strong>{{ totals?.ClosedCount
+                        }}</strong></td>
+                    <td style="  background-color: rgba(40, 197, 12, 0.612)  !important;"><strong>{{
+                        totals?.InprogressCount }}</strong></td>
+                    <td style="  background-color: rgba(40, 197, 12, 0.612)  !important;"><strong>{{ totals?.ReopenCount
+                        }}</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+          </div>
+
+
+        </div>
+      </div>
+      <!--end card-->
+    </div>
+  </div>
+  <div class="row">
+
+    <div class="col-md-6">
+
+      <div class="card">
+
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="col-lg-4">
+              <h6>Birthday</h6>
+            </div>
+            <div class="col-lg-4 m-2 d-flex">
+              <input type="text" id="rangeCalendarTimeRight" class="form-control form-control-sm"
+                placeholder="Apply Date Range"
+                style="box-shadow: none; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" readonly
+                ngxDaterangepickerBootstrap [(ngModel)]="selectedRangeCalendarTimeRightBirthday" [drops]="dropsDown"
+                [opens]="opensRight" [locale]="localeTime" [ranges]="ranges" [timePicker]="false"
+                [timePickerSeconds]="false" [timePicker24Hour]="false" [showCustomRangeLabel]="true" [showCancel]="true"
+                [linkedCalendars]="true" [alwaysShowCalendars]="false" [showRangeLabelOnInput]="false"
+                [keepCalendarOpeningWithRange]="false" [isTooltipDate]="isTooltipDate" [isCustomDate]="isCustomDate"
+                [isInvalidDate]="isInvalidDate" (datesUpdated)="datesUpdatedRange($event)"
+                (change)="onBirthdayFilterStoreChange(null)" aria-describedby="rangeCalendarTimeRightDesc" />
+
+            </div>
+            <div class="col-lg-3 mb-1 mx-2" *ngIf="!IsStore">
+              <ng-select [placeholder]="'Store No.'" (change)="onBirthdayFilterStoreChange($event)"
+                [(ngModel)]="selectedBirthdayStore" [items]="selectStoresList" bindLabel="Text" bindValue="Value">
+              </ng-select>
+
+            </div>
+          </div>
+          <ng-container *ngIf="bdayAnniveryResponseDetails.length>0">
+            <div *ngIf="!IsShowBirthdayList">
+              <carousel [interval]="myInterval" [(activeSlide)]="activeSlideIndexB" style="width: 50%;" class="my-2">
+
+                <slide *ngFor="let slide of birthdayall; let index=index">
+                  <img src="assets/images/bday.png" alt="image slide" style="display: block; width: 100%;">
+                  <div class="carousel-caption">
+                    <h4>{{slide?.customerName}}</h4>
+                    <p>{{slide?.storeCode}} - {{slide?.storeName}}</p>
+                    <!-- Display the birthday as Month Name and Day -->
+                    <p><strong>Birthday:</strong> {{ slide?.birthday | date: 'dd MMM' }}</p>
+                  </div>
+                </slide>
+
+              </carousel>
+            </div>
+            <div *ngIf="IsShowBirthdayList">
+              <div class="scrollable-container">
+                <div *ngFor="let storeDetail of bdayAnniveryResponseDetails; let i = index">
+                  <div class="row align-items-start border-top pt-2 mb-2">
+                    <div class="card shadow-sm rounded-3 w-100 p-3">
+                      <div class="card-body">
+                        <!-- Store Name -->
+                        <h5><strong>{{ storeDetail.storeCodeName }}</strong></h5>
+
+                        <!-- Loop through the records in each store -->
+                        <div *ngFor="let attachment of storeDetail.records; let j = index">
+
+                          <!-- Customer Info -->
+                          <p class="text-primary"><strong>{{ j + 1 }}. Name:</strong> {{ attachment?.customerName }}</p>
+                          <p><strong>Birthday:</strong> {{ attachment?.birthday | date: 'dd MMM' }}</p>
+                          <p><strong>Phone:</strong> {{ attachment?.customerPhone }}</p>
+                          <p><strong>Email:</strong> {{ attachment?.customerEmail }}</p>
+
+                          <!-- Horizontal line separator -->
+                          <hr class="customer-separator">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+              </div>
+
+            </div>
+          </ng-container>
+
+
+          <div *ngIf="bdayAnniveryResponseDetails.length==0" class="text-danger">No Data Found</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <br />
+    <div class="col-md-6">
+      <div class="card">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="col-lg-4">
+              <h6>Anniversary</h6>
+            </div>
+            <div class="col-lg-4 m-2 d-flex">
+              <input type="text" id="rangeCalendarTimeRight" class="form-control form-control-sm"
+                placeholder="Apply Date Range"
+                style="box-shadow: none; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" readonly
+                ngxDaterangepickerBootstrap [(ngModel)]="selectedRangeCalendarTimeRightAnniversary" [drops]="dropsDown"
+                [opens]="opensRight" [locale]="localeTime" [ranges]="ranges" [timePicker]="false"
+                [timePickerSeconds]="false" [timePicker24Hour]="false" [showCustomRangeLabel]="true" [showCancel]="true"
+                [linkedCalendars]="true" [alwaysShowCalendars]="false" [showRangeLabelOnInput]="false"
+                [keepCalendarOpeningWithRange]="false" [isTooltipDate]="isTooltipDate" [isCustomDate]="isCustomDate"
+                [isInvalidDate]="isInvalidDate" (datesUpdated)="datesUpdatedRange($event)"
+                (change)="onAnniversaryFilterStoreChange(null)" aria-describedby="rangeCalendarTimeRightDesc" />
+
+            </div>
+            <div class="col-lg-3 mb-1 mx-2" *ngIf="!IsStore">
+              <ng-select [placeholder]="'Store No.'" (change)="onAnniversaryFilterStoreChange($event)"
+                [(ngModel)]="selectedAnniversaryStore" [items]="selectStoresList" bindLabel="Text" bindValue="Value">
+              </ng-select>
+
+            </div>
+          </div>
+          <ng-container *ngIf="aniversarryResponseDetails.length>0">
+
+
+            <div *ngIf="!IsShowAnniversaryList">
+              <carousel [interval]="myInterval" [(activeSlide)]="activeSlideIndexA" style="width: 50%;" class="my-2">
+                <slide *ngFor="let slide of aniversaryall; let index=index">
+                  <img src="assets/images/backImg.jpg" alt="image slide" style="display: block; width: 100%;">
+
+                  <div class="carousel-caption">
+                    <h4>{{slide?.customerName}}</h4>
+                    <p>{{slide?.storeCode}} - {{slide?.storeName}}</p>
+                  </div>
+                </slide>
+              </carousel>
+            </div>
+            <div *ngIf="IsShowAnniversaryList">
+              <div class="scrollable-container">
+                <div *ngFor="let storeDetail of aniversarryResponseDetails; let i = index">
+                  <div class="row align-items-start border-top pt-2 mb-2">
+                    <div class="card shadow-sm rounded-3 w-100 p-3">
+                      <div class="card-body">
+                        <!-- Store Name -->
+                        <h5><strong>{{ storeDetail.storeCodeName }}</strong></h5>
+
+                        <!-- Loop through the records in each store -->
+                        <div *ngFor="let attachment of storeDetail.records; let j = index">
+                          <!-- Customer Info -->
+                          <p class="text-primary"><strong>{{ j + 1 }}. Name:</strong> {{ attachment?.customerName }}</p>
+                          <p><strong>Anniversary:</strong> {{ attachment?.anniversary| date: 'dd MMM' }}</p>
+                          <p><strong>Phone:</strong> {{ attachment?.customerPhone }}</p>
+                          <p><strong>Email:</strong> {{ attachment?.customerEmail }}</p>
+
+                          <!-- Horizontal line separator -->
+                          <hr class="customer-separator">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </ng-container>
+          <div *ngIf="aniversarryResponseDetails.length==0" class="text-danger">No data found</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

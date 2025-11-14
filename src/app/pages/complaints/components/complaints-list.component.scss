@@ -1,0 +1,33 @@
+.nav-tabs .nav-item .nav-link {
+  font-size: 12px !important;
+}
+
+/* styles.css or complaint.component.css */
+.badge-high {
+  background-color: red;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.badge-medium {
+  background-color: green;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.badge-low {
+  background-color: grey;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+span {
+  cursor: pointer;
+}
+
+span:hover {
+  color: #007bff;
+}

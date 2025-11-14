@@ -1,0 +1,40 @@
+import { BaseModel } from "src/app/shared/models/base.model";
+import { ComplaintDiscussionModel } from "./complaint-discussion-model";
+
+export class ComplaintList extends BaseModel {
+  Number: string;
+  UserName: string;
+  RaisedDate: string;
+  Classification: string;
+  ClassificationId: number;
+  ClassificationHeadId: number;
+  ClassificationSubHeadId: number;
+  Description: string;
+  AttachmentUrl: string;
+  Priority: number;
+  FileUrl: string[];
+  ClosedByAdminFileUrl: string[];
+  PriorityName: string;
+  Status: number;
+  StatusName: string;
+  Attachment: any;
+  IsEmployee: boolean;
+  IsStore: boolean;
+  Feedback: string;
+  FeedbackRank: number;
+  Bag: string;
+  IGI: string;
+  bill: string;
+  IsProgress: boolean;
+  ClassificationName: string;
+  ClassificationHeadName: string;
+  ClassificationSubHeadName: string;
+  AdminDescription: string;
+  ReopenRemark: string;
+  TransperRemark: string;
+  StoreId: number;
+  ComplaintDiscussion: Array<ComplaintDiscussionModel> = new Array<ComplaintDiscussionModel>();
+  ClosedDate: string;
+  UserMobileNumber: string;
+  UserEmailAddress: string;
+}

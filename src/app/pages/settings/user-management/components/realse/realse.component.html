@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box d-flex align-items-center justify-content-between pb-3">
+        <h4 class="mb-0 font-size-18">Release Note</h4>
+        <div class="page-title-right">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="releaseVersionList.DataList.length == 0">
+  <h4 class="text-center">There is no version</h4>
+</div>
+<div class="timeline-container" *ngIf="releaseVersionList.DataList.length > 0">
+  <div class="timeline">
+    <div class="timeline-line"></div>
+    <div class="events">
+      <div *ngFor="let version of releaseVersionList.DataList; let i = index" class="event" [class.left]="i % 2 === 0"
+        [class.right]="i % 2 !== 0">
+        <div class="event-content">
+          <div class="version-header">
+            <span class="version-badge">{{version.Version}}</span>
+            <span class="version-date">{{version.ReleaseDate | date}}</span>
+          </div>
+          <div class="version-details">
+            <ul class="list-group" *ngFor="let note of version.ReleaseNote.split(',') index as i">
+              <li class="list-group-item"> {{i+1}}. {{ note }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

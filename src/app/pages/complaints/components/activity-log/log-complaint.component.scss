@@ -1,0 +1,87 @@
+.rate {
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px
+}
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center
+}
+.rating>input {
+    display: none
+}
+.rating>label {
+    position: relative;
+    width: 1em;
+    font-size: 30px;
+    font-weight: 300;
+    color: #FFD600 !important;
+    cursor: pointer
+}
+.rating>label::before {
+    content: "\2605";
+    position: absolute;
+    opacity: 0
+}
+.rating>label:hover:before,
+.rating>label:hover~label:before {
+    opacity: 1 !important
+}
+.rating>input:checked~label:before {
+    opacity: 1
+}
+.rating:hover>input:checked~label:before {
+    opacity: 0.4
+}
+.buttons {
+    top: 36px;
+    position: relative
+}
+.rating-submit {
+    border-radius: 8px;
+    color:  #C79E19 !important;
+    height: auto
+}
+.rating-submit:hover {
+    color: #C79E19 !important;
+}
+
+.remark-text {
+  max-height: 150px; /* Adjust based on the height you want to display */
+  overflow-y: auto; /* Enables vertical scrolling when content overflows */
+  word-wrap: break-word; /* Ensures long words break to avoid overflow */
+  line-height: 1.6; /* Spacing between lines to make the content more readable */
+  text-overflow: ellipsis; /* Optional: Add "..." if the text overflows */
+  padding-right: 1rem; /* Adds some padding to the right to avoid text hitting the edge */
+  word-break: break-word; /* Added for better handling of long words */
+  white-space: normal; /* Ensure text wraps properly */
+}
+
+@media (max-width: 768px) {
+  .remark-text {
+      max-height: none; /* Removes max-height for smaller screens */
+      padding-right: 0.5rem; /* Reduce right padding on smaller screens */
+  }
+  .remark-text span {
+      font-size: 14px; /* Adjust the font size for small screens */
+  }
+}
+
+
+
+  /* Optional: Adding a border to visually distinguish the scrollable area */
+  .remark-text {
+    border: 1px solid #ddd; /* Light gray border */
+    border-radius: 4px; /* Rounded corners for a better look */
+    background-color: #f9f9f9; /* Light background to differentiate the remark area */
+    padding: 10px;
+  }
+
+  /* Optional: Adding some padding or spacing to the paragraph for a cleaner layout */
+  .m-0 {
+    margin: 0; /* Reset margin to ensure no unwanted space */
+  }
+
+  .mt-1 {
+    margin-top: 0.25rem; /* You can adjust this to set a margin above the paragraph */
+  }

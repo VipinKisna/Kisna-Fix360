@@ -1,0 +1,93 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card" style="height: 400px;">
+        <div class="card-body">
+          <div class="row mb-2 g-2 ">
+            <div class="col-8">
+              <h5 class="">Create Escaltion Matrix</h5>
+            </div>
+            <div class="col-4 text-end">
+              <div class="text-sm-end">
+                <button type="button" id="addContact-btn" class="btn btn-primary btn-sm me-2"
+                  (click)="saveProblem()">Submit</button>
+                <button type="button" class="btn btn-soft-info btn-sm" data-bs-toggle="modal"
+                  data-bs-target=".bs-example-modal-center" (click)="navigate()"><i
+                    class="fas fa-arrow-left align-middle me-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="row mb-2 g-2">
+            <form [formGroup]="createProblemForm" autocomplete="off" class="needs-validation createContact-form"
+              id="createContact-form" novalidate>
+              <div class="row">
+                <div class="col-lg-6 mb-3">
+                  <label for="System-Name-input" class="form-label">Categories</label>
+                  <ng-select formControlName="problemid" [clearable]="false" [items]="_complaintProblemList"
+                    bindLabel="Text" bindValue="Value" name="problem"
+                    [ngClass]="{ 'is-invalid': submitted && f?.problemid.errors }"></ng-select>
+                  <div *ngIf="submitted && f?.problemid?.errors" class="invalid-feedback">
+                    <div *ngIf="f.problemid.errors">Problem is required</div>
+                  </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <label for="System-Name" class="form-label">Department</label>
+                  <ng-select formControlName="departmentid" [clearable]="false" [items]="_complaintDepartmentList"
+                    bindLabel="Text" (change)="getUsersByDepartment($event)" bindValue="Value" name="department"
+                    [multiple]="true" [ngClass]="{ 'is-invalid': submitted && f?.departmentid.errors }"></ng-select>
+                  <div *ngIf="submitted && f?.departmentid?.errors" class="invalid-feedback">
+                    <div *ngIf="f.departmentid.errors">Department is required</div>
+                  </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <label for="System-Name" class="form-label">Escalation Time 1(hrs)</label>
+                  <input type="number" (keypress)="preventDecimalEscalation($event)" class="form-control"
+                    formControlName="userTimeOne" [ngClass]="{ 'is-invalid': submitted && f?.userTimeOne.errors }" />
+                  <div *ngIf="submitted && f?.userTimeOne?.errors" class="invalid-feedback">
+                    <div *ngIf="f.userTimeOne.errors">please select L3-Escalation time</div>
+                  </div>
+                  <div *ngIf="f.userTimeOne.hasError('negativeValue')">
+                    The value cannot be negative.
+                  </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <label for="System-Name" class="form-label">Escalation Level 1</label>
+                  <ng-select formControlName="userIdOne" [multiple]="true" [clearable]="false"
+                    [items]="_getUserDropdown" bindLabel="Text" bindValue="Value" name="department"
+                    [ngClass]="{ 'is-invalid': submitted && f?.userIdOne.errors }"></ng-select>
+                  <div *ngIf="submitted && f?.userIdOne?.errors" class="invalid-feedback">
+                    <div *ngIf="f.userIdOne.errors">L1 is required</div>
+                  </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <label for="System-Name" class="form-label">Escalation Time 2(hrs)</label>
+                  <input type="number" class="form-control" (keypress)="preventDecimalEscalation($event)"
+                    formControlName="userTimeTwo" (input)="clearTimeFlag()"
+                    [ngClass]="{ 'is-invalid': submitted && f?.userTimeTwo.errors }" />
+                  <div *ngIf="submitted && f?.userTimeTwo?.errors" class="invalid-feedback">
+                    <div *ngIf="f.userTimeTwo.errors">please select L2-Escalation time</div>
+                  </div>
+                  <div *ngIf="timeValidateErrorL2">
+                    <div class="text-danger">
+                      <span>please select greater than Escalation Time 1</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <label for="System-Name" class="form-label">Escalation Level 2</label>
+                  <ng-select formControlName="userIdTwo" [multiple]="true" [clearable]="false"
+                    [items]="_getUserDropdown" bindLabel="Text" bindValue="Value" name="department"
+                    [ngClass]="{ 'is-invalid': submitted && f?.userIdTwo.errors }"></ng-select>
+                  <div *ngIf="submitted && f?.userIdTwo?.errors" class="invalid-feedback">
+                    <div *ngIf="f.userIdTwo.errors">L2 is required</div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

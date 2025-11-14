@@ -1,0 +1,264 @@
+<div class="container">
+  <div class="card">
+    <div class="card-body">
+      <div class="row mb-2 g-2 ">
+        <div class="col-8">
+          <h5 class="">Complaint Details</h5>
+        </div>
+        <div class="col-4 text-end">
+          <div class="text-sm-end">
+            <button type="button" class="btn btn-soft-info btn-sm" data-bs-toggle="modal"
+              data-bs-target=".bs-example-modal-center" (click)="navigate()"><i
+                class="fas fa-arrow-left align-middle me-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="container">
+        <div class="row mb-3">
+          <div class="col-4">
+            <strong class="text-nowrap">Ticket Number:</strong> {{ complaintDetails?.Number }}
+          </div>
+          <div class="col-4">
+            <strong>User Name:</strong> {{ complaintDetails?.UserName }}
+          </div>
+          <div class="col-4">
+            <strong class="text-nowrap">Mobile:</strong> {{complaintDetails?.UserMobileNumber}}
+          </div>
+
+        </div>
+        <hr>
+        <div class="row mb-3">
+
+          <div class="col-4">
+            <strong>Email:</strong> {{complaintDetails?.UserEmailAddress}}
+
+          </div>
+          <div class="col-4">
+            <strong>Status:</strong><span
+              [ngClass]=getStatusClass(complaintDetails?.Status)>{{complaintDetails?.StatusName}}</span>
+          </div>
+          <div class="col-4">
+            <strong>Priority:</strong><span
+              [ngClass]=getPriorityClass(complaintDetails?.Priority)>{{complaintDetails?.PriorityName}}</span>
+          </div>
+        </div>
+        <hr>
+
+        <div class="row mb-3">
+
+          <div class="col-4">
+            <strong>Classification:</strong> {{ complaintDetails?.ClassificationName }}
+          </div>
+          <div class="col-4">
+            <strong>Category:</strong> {{ complaintDetails?.ClassificationHeadName}}
+          </div>
+          <div class="col-4">
+            <strong>Subcategory:</strong> <span>{{ complaintDetails?.ClassificationSubHeadName }}</span>
+          </div>
+        </div>
+        <hr>
+
+        <div class="row mb-3">
+
+
+          <div class="col-4">
+            <strong>Barcode Scanner:</strong> {{ complaintDetails?.Bag }}
+          </div>
+          <div class="col-4">
+            <strong>Raised Date:</strong> {{ complaintDetails?.RaisedDate | date: 'd MMM, y, h:mma' }}
+          </div>
+          <div class="col-4">
+            <strong>Attachments:</strong>
+            <div *ngIf="complaintDetails?.FileUrl?.length > 0">
+              <div class="row mt-2">
+                <div *ngFor="let file of complaintDetails?.FileUrl; let i = index"
+                  class="col-lg-1 col-sm-1 d-flex align-items-center m-1">
+                  <a [href]="file" target="_blank" title="Open"
+                    style="border: 1px solid rgb(0, 170, 255); transition: border-color 0.8s;" (mouseover)="hover=true"
+                    (mouseout)="hover=false">
+                    <!-- Display a PDF icon if the file is a PDF -->
+                    <img *ngIf="file?.endsWith('.pdf')" src="assets/images/image-pdf.jpeg" alt="PDF icon"
+                      class="image-fluid" width="30" height="30">
+
+                    <!-- Display the image if it's a JPG, JPEG, or PNG file -->
+                    <img *ngIf="file?.endsWith('.jpg') || file?.endsWith('.jpeg') || file?.endsWith('.png')"
+                      [src]="file" alt="image" class="image-fluid" width="30" height="30">
+                  </a>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <div class="col-4">
+            <strong>Closed Attachments FIles:</strong>
+            <div *ngIf="complaintDetails?.ClosedByAdminFileUrl?.length > 0">
+              <div class="row mt-2">
+                <div *ngFor="let file of complaintDetails?.ClosedByAdminFileUrl; let i = index"
+                  class="col-lg-1 col-sm-1 d-flex align-items-center m-1">
+                  <a [href]="file" target="_blank" title="Open"
+                    style="border: 1px solid rgb(0, 170, 255); transition: border-color 0.8s;" (mouseover)="hover=true"
+                    (mouseout)="hover=false">
+                    <!-- Display a PDF icon if the file is a PDF -->
+                    <img *ngIf="file?.endsWith('.pdf')" src="assets/images/image-pdf.jpeg" alt="PDF icon"
+                      class="image-fluid" width="30" height="30">
+
+                    <!-- Display the image if it's a JPG, JPEG, or PNG file -->
+                    <img *ngIf="file?.endsWith('.jpg') || file?.endsWith('.jpeg') || file?.endsWith('.png')"
+                      [src]="file" alt="image" class="image-fluid" width="30" height="30">
+                  </a>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <hr>
+
+        <div class="row mb-3">
+          <div class="col-4">
+            <strong>Description:</strong> {{ complaintDetails?.Description }}
+          </div>
+          <div class="col-4" *ngIf="complaintDetails?.Status==20">
+            <strong>Admin Remark:</strong> {{ complaintDetails?.AdminDescription }}
+          </div>
+        </div>
+        <div class="row mb-3" *ngIf="complaintDetails?.Feedback">
+          <div class="col-4">
+            <strong>Feedback Remark:</strong> {{ complaintDetails?.Feedback }}
+          </div>
+          <div class="col-4" *ngIf="complaintDetails?.FeedbackRank">
+            <strong>Feedback Star:</strong> {{ complaintDetails?.FeedbackRank }}
+          </div>
+          <div class="col-4" *ngIf="complaintDetails?.TransperRemark">
+            <strong>Transper Remark</strong> {{ complaintDetails?.TransperRemark }}
+          </div>
+          <div class="col-4" *ngIf="complaintDetails?.ReopenRemark">
+            <strong>Reopen Remark:</strong> {{ complaintDetails?.ReopenRemark }}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- chat box -->
+
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row mb-2 g-2 ">
+        <div class="col-8">
+          <h5 class="">Discussion</h5>
+        </div>
+        <div class="col-4 text-end">
+          <div class="text-sm-end">
+            <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal"
+              *ngIf="complaintDetails?.Status != 20" data-bs-target=".bs-example-modal-center"
+              (click)="onPopUp(ChatPopUp)"><i class="mdi mdi-plus me-1"></i>New Post
+            </button>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card p-3 shadow-sm mb-3 chatBox" [ngClass]="{'bg-light': i % 2 == 0 }"
+            *ngFor="let message of feedbackList; let i = index">
+            <div class=" align-items-center mb-2">
+              <div class="d-flex align-items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                  class="bi bi-person-circle me-2 text-primary" viewBox="0 0 16 16">
+                  <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                  <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 
+                        11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 
+                        5.468 2.37A7 7 0 0 0 8 1" />
+                </svg>
+                <strong class="">{{ message.UserName }}</strong>
+              </div>
+              <small class="text-muted" style="margin-left: 27px;">{{ message.CreatedOnUtc | date:'mediumDate'
+                }}</small>
+            </div>
+            <p class="mb-0" style="font-size: 14.2px; margin-left: 27px;" [innerHTML]="message.Description"></p>
+            <span class="mt-4" style="cursor: pointer;" *ngIf="message?.ComplaintDiscussionFileUrl?.length>0">
+              <span target="_blank" class="mx-2" href="img"
+                *ngFor="let img of message.ComplaintDiscussionFileUrl index as i">
+                <a [href]="img" target="_blank" download>
+                  <i class="mdi mdi-eye-outline"></i>
+                  <span class="text-dark mx-1">{{ img.split('/').pop()?.slice(-15) }}</span>
+                </a>
+
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+<ng-template #ChatPopUp>
+  <div class="modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="createUserModalLabel">Post a Message</h5>
+        <button type="button" class="btn-close" (click)="closeModel()"></button>
+      </div>
+      <div class="modal-body">
+
+        <ckeditor [editor]="editor" [style]="{ height: '50px' }" [data]="data" [config]="editorConfig"
+          (ready)="onEditorReady($event)" (change)="onEditorChange()"></ckeditor>
+        <span class="text-danger my-2" *ngIf="isInvalidForm">{{errorString}}</span>
+        <div class="mb-2 mt-2">
+          <label for="formFileSm" class="form-label">Upload Attachment</label>
+          <div class="compact-file-upload">
+            <input type="file" #fileInput id="myFileInput" (change)="onFileSelected($event)" style="display: none;">
+
+            <div class="upload-columns">
+              <div class="upload-col drop-col" [class.dragging]="isDragging" [class.hover-paste]="isHovering"
+                (mouseenter)="onDropZoneEnter()" (mouseleave)="onDropZoneLeave()" (click)="triggerFileInput()">
+                <div class="compact-drop-message">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Drag & drop or click</p>
+                  <small>JPG/PNG ≤2MB</small>
+                  <div class="compact-paste-hint">
+                    <i class="fas fa-paste"></i> Ctrl+V
+                  </div>
+                </div>
+              </div>
+              <div class="upload-col file-list-col" *ngIf="DiscussionAttachmentFile?.length>0">
+                <div class="compact-file-list">
+                  <div class="compact-file-item" *ngFor="let file of DiscussionAttachmentFile; let i = index">
+                    <div class="compact-file-info">
+                      <i class="fas {{getFileIcon1(file)}}"></i>
+                      <div>
+                        <div class="compact-file-name">{{file.name}}</div>
+                        <div class="compact-file-size">{{formatSize(file?.size)}}</div>
+                      </div>
+                    </div>
+                    <button class="compact-remove-btn" (click)="removeFile(i)" title="Remove">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div *ngIf="fileValidationError" class="text-danger fs-size-9 mt-2" style="font-size: 11px;">
+              {{ fileValidationError }}
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" (click)="onMessageSent()">Post</button>
+      </div>
+    </div>
+  </div>
+</ng-template>

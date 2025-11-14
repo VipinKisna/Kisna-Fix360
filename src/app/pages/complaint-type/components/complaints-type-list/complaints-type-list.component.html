@@ -1,0 +1,116 @@
+<div class="container-fluid">
+
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="row mb-2 g-2 ">
+            <div class="col-6 ">
+              <h5 class="">Complaint Types</h5>
+            </div>
+            <div class="col-6 text-end">
+              <button type="button" *ngIf="hasPermision('ComplaintTypeCreate')" class="btn btn-primary btn-sm"
+                data-bs-toggle="modal" data-bs-target=".bs-example-modal-center" (click)="navigateToCreate()"><i
+                  class="mdi mdi-plus align-middle me-1"></i>Type
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-2 mt-1">
+            <div class="col-lg-3">
+              <div>
+                <div class="">
+                  <input type="text" placeholder="Search..." class="form-control form-control-sm"
+                    [(ngModel)]="complaintSearchModel.Name" (input)="loadTableData()">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="table-responsive mt-2">
+            <table class="table align-middle table-nowrap table-hover dt-responsive nowrap w-100" id="userList-table">
+              <thead class="table-light">
+                <tr>
+                <tr>
+                  <th>#</th>
+                  <th scope="col" *ngIf="hasPermision('ComplaintTypeEdit') || hasPermision('ComplaintTypeDelete')">
+                    Action</th>
+                  <th scope="col">Active</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Head</th>
+
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="complaintTypeList.DataList.length == 0" class="text-center">
+                  <td colspan="8" class="text-primary">No Type!</td>
+                </tr>
+                <tr *ngFor="let user of complaintTypeList.DataList;let index=index">
+
+                  <td>{{index+1}}</td>
+                  <td *ngIf="hasPermision('ComplaintTypeEdit') || hasPermision('ComplaintTypeDelete')">
+
+                    <a title="edit" class="btn btn-sm btn-soft-info me-2" *ngIf="hasPermision('ComplaintTypeEdit')"
+                      [routerLink]="['/complaint-type/create']" [queryParams]="{compaintId : user.Id}">
+                      <i class="mdi mdi-pencil-outline"></i>
+                    </a>
+
+                    <a href="javascript:void(0);" data-bs-toggle="modal" title="delete"
+                      *ngIf="hasPermision('ComplaintTypeDelete')" class="btn btn-sm btn-soft-danger me-2" (click)="deleteTypeById(user.Id)
+                  "><i class="mdi mdi-delete-outline"></i></a>
+                  </td>
+                  <td>
+                    <i *ngIf="user.Active" class="bx bx-check text-primary" style="font-size: 22px;"></i>
+                    <i *ngIf="!user.Active" class="bx bx-x text-danger" style="font-size: 22px;"></i>
+                  </td>
+                  <td>
+                    {{ user.Name }}
+                  </td>
+                  <td>{{ user.Breadcrumb }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+
+
+          <div class="row justify-content-between align-items-center" *ngIf="complaintTypeList.DataList.length > 0">
+            <div class="col-md-6 col-lg-4">
+              <p class="text-muted mb-0">
+                <pagination #pagination [totalItems]="complaintTypeList.RecordsTotal"
+                  [(ngModel)]="complaintSearchModel.page" [itemsPerPage]="complaintSearchModel.pageSize" [maxSize]="10"
+                  [boundaryLinks]="true" previousText="&lsaquo;" nextText="&rsaquo;"
+                  (pageChanged)="pageChanged($event)">
+                </pagination>
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-4 text-md-end">
+              <ul class="pagination justify-content-md-end mb-2 align-items-center">
+                <li class="page-item disabled">
+                  <p class="text-muted mb-0 me-2">
+                    Showing
+                    <b>{{ complaintTypeList?.StartIndex }}</b> to
+                    <b>{{ complaintTypeList?.EndIndex }}</b> of
+                    <b>{{ complaintTypeList?.RecordsTotal }}</b> entries
+                  </p>
+                </li>
+                <li class="page-item">
+                  <div class="form-group mb-0">
+                    <select class="form-control" id="itemsPerPage" [(ngModel)]="complaintSearchModel.pageSize"
+                      (change)="onItemsPerPageChange($event)">
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="70">70</option>
+                      <option value="100">100</option>
+                      <option value="150">150</option>
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

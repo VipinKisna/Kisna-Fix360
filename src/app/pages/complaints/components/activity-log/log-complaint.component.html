@@ -1,0 +1,77 @@
+<div class="modal-content">
+  <div class="modal-header py-2">
+    <h5 class="modal-title">Activity Log</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeModel()"></button>
+  </div>
+
+
+  <div class="modal-body">
+    <ul class="verti-timeline list-unstyled">
+
+      <li *ngFor="let complaint of complaintResponseModel" class="event-list">
+        <div class="event-timeline-dot">
+          <i class="bx bxs-disc font-size-20" [ngClass]="getStatusClass(complaint?.ComplaintActivityStatus)"></i>
+        </div>
+        <div class="d-flex justify-content-between">
+          <div class="me-3">
+
+            <p class="m-0 d-flex align-items-center" *ngIf="complaint?.ComplaintActivityStatus == 10">
+              <span class="fw-bold me-2">Created by: </span>&nbsp;{{ complaint?.UserName }}
+            </p>
+            <p class="m-0 d-flex align-items-center" *ngIf="complaint?.ComplaintActivityStatus == 20">
+              <span class="fw-bold me-2">Assinged to: </span>&nbsp;{{ complaint?.UserName }}
+            </p>
+            <p class="m-0 d-flex align-items-center" *ngIf="complaint?.ComplaintActivityStatus == 30">
+              <span class="fw-bold me-2">Closed by: </span>&nbsp;{{ complaint?.UserName }}
+            </p>
+            <p class="m-0 d-flex align-items-center" *ngIf="complaint?.ComplaintActivityStatus == 40">
+              <span class="fw-bold me-2">Feedback by: </span>&nbsp;{{ complaint?.UserName }}
+            </p>
+            <p class="m-0 d-flex align-items-center" *ngIf="complaint?.ComplaintActivityStatus == 50">
+              <span class="fw-bold me-2">Reopend by: </span>&nbsp;{{ complaint?.UserName }}
+            </p>
+            <p class="m-0 d-flex align-items-center" *ngIf="complaint?.ComplaintActivityStatus == 60">
+              <span class="fw-bold me-2">Transfer by: </span>&nbsp;{{ complaint?.UserName }}
+            </p>
+            <p class="m-0 d-flex align-items-center w-100 mt-1 remark-text" *ngIf="complaint?.Message">
+              <span class="fw-bold me-2" style="min-width: 57px !important;">Remark: </span>&nbsp;{{ complaint?.Message
+              }}
+            </p>
+
+
+
+          </div>
+          <div class="me-3">
+            <span>
+              <!-- Open -->
+            </span>
+          </div>
+          <div class="me-3">
+            <span>
+              <!-- High -->
+            </span>
+          </div>
+          <div class="me-3">
+            <span>
+              <!-- 4 -->
+            </span>
+          </div>
+          <div class="me-3">
+            <span>
+              <!-- 0 -->
+            </span>
+          </div>
+          <div>
+            <p [ngClass]="getDateClass(complaint?.ComplaintActivityStatus)">
+
+              <span class="badge badge-info">{{ complaint?.Date | date: 'd MMM, y, h:mma' }}</span>
+
+            </p>
+          </div>
+        </div>
+      </li>
+      <!-- feedback -->
+      <!-- End feedback -->
+    </ul>
+  </div>
+</div>

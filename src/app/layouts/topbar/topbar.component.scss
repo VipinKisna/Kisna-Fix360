@@ -1,0 +1,68 @@
+.avatar1 {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+}
+.avatar1 .avatar-initial {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  justify-content: center;
+  color: #fff;
+  background-color: #C9C8CE;
+  font-weight: bold !important;
+}
+.bg-label-primary {
+  background-color: #F46AF3 !important;
+  color: #FCFCFC !important;
+}
+.active-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 85%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: #28A745;
+  background-color: transparent;
+}
+
+
+/* Common styles */
+.form-check-input {
+  clear: left;
+  background-color: #dfe5ff;
+  border-color: #ffffff;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Size and shape */
+.form-switch.form-switch-xl {
+  margin-bottom: 2rem;
+  margin-top: 21px;
+  margin-right: 35px;
+}
+
+.form-switch.form-switch-xl .form-check-input {
+  border-radius: 5rem;
+  height: 1.7rem;
+  width: 2.8rem;
+}
+
+/* Toggle "ON" state */
+.form-check-input:checked {
+  background-color: #8c93a5;
+  border-color: #75777e;
+
+}
+
+/* Optional: make the toggle circle white and noticeable */
+.form-check-input:checked:before {
+  background-color: white;
+}

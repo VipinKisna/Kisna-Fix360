@@ -1,0 +1,186 @@
+/* Main Container */
+.timeline-container {
+  width: 100%;
+  padding: 60px 20px;
+  background: #f8fafc;
+}
+
+/* Timeline Structure */
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 200px;
+}
+
+/* Vertical Line */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: linear-gradient(to bottom, #7aabcb, #3a7ca5, #7aabcb);
+  transform: translateX(-50%);
+  z-index: 1;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(58, 124, 165, 0.3);
+}
+
+/* Events Container */
+.events {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding-bottom: 40px;
+}
+
+/* Individual Event */
+.event {
+  padding: 30px 0;
+  position: relative;
+  width: 50%;
+  clear: both;
+}
+
+/* Event Marker */
+.event::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3a7ca5;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(58, 124, 165, 0.5);
+  border: 3px solid #fff;
+}
+
+/* Left-aligned Events */
+.event.left {
+  float: left;
+  padding-right: 70px;
+}
+
+.event.left::before {
+  right: -12px;
+}
+
+/* Right-aligned Events */
+.event.right {
+  float: right;
+  padding-left: 70px;
+  text-align: left;
+}
+
+.event.right::before {
+  left: -12px;
+}
+
+/* Event Content Styling */
+.event-content {
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Version Header */
+.version-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.version-badge {
+  background: #3a7ca5;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.version-date {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* Version Details */
+.version-details {
+  color: #334155;
+}
+
+.version-notes {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.version-features {
+  margin-top: 15px;
+}
+
+.feature {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.feature-icon {
+  color: #3a7ca5;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 30px;
+  }
+
+  .event, .event.left, .event.right {
+    width: 100%;
+    float: none;
+    text-align: left;
+    padding-left: 70px;
+    padding-right: 20px;
+  }
+
+  .event::before {
+    left: 18px !important;
+    right: auto !important;
+  }
+
+  .version-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.event {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.event:nth-child(1) { animation-delay: 0.1s; }
+.event:nth-child(2) { animation-delay: 0.3s; }
+.event:nth-child(3) { animation-delay: 0.5s; }

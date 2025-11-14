@@ -1,0 +1,81 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table align-middle table-nowrap table-bordered dt-responsive nowrap w-100"
+              id="userList-table">
+              <thead>
+                <tr class="table-light">
+                  <th>Category</th>
+                  <th>Create</th>
+                  <th>Edit</th>
+                  <th>Read</th>
+                  <th>Delete</th>
+                  <th>All</th>
+                </tr>
+              </thead>
+              <tbody class="table-striped">
+                <ng-container *ngFor="let category of groupedPermissions | keyvalue">
+                  <ng-container *ngFor="let permission of category.value; let isFirst = first">
+                    <tr *ngIf="isFirst" class="table-info">
+                      <td> {{category.key}}</td>
+                      <td>
+                        <div class="form-check form-check-success mb-3">
+                          <input type="checkbox" class="form-check-input" [checked]="category?.value[1]?.Active"
+                            (change)="onCheckboxChange($event, category.value[1],category.key)">
+                        </div>
+                      </td>
+                      <td>
+                        <div class="form-check form-check-warning mb-3">
+                          <input type="checkbox" class="form-check-input" [checked]="category?.value[0]?.Active"
+                            (change)="onCheckboxChange($event, category.value[0],category.key)">
+                        </div>
+
+                      </td>
+                      <td>
+                        <div class="form-check form-check-info mb-3">
+                          <input type="checkbox" class="form-check-input" [checked]="category?.value[2]?.Active"
+                            (change)="onCheckboxChange($event, category.value[2],category.key)">
+                        </div>
+
+                      </td>
+                      <td>
+                        <div class="form-check form-check-danger mb-3">
+
+                          <input type="checkbox" class="form-check-input" [checked]="category?.value[3]?.Active"
+                            (change)="onCheckboxChange($event, category.value[3],category.key)">
+                        </div>
+
+                      </td>
+                      <td>
+                        <div class="form-check form-check-danger mb-3">
+
+                          <input type="checkbox" class="form-check-input"
+                            [checked]="category?.value[0]?.Active && category?.value[1]?.Active && category?.value[2]?.Active && category?.value[3]?.Active"
+                            (change)="toggleAll($event,category.key)">
+                        </div>
+
+                      </td>
+
+                    </tr>
+                  </ng-container>
+
+                </ng-container>
+              </tbody>
+            </table>
+            <div class="col-lg-12 ">
+              <div class="text-end mx-2">
+                <button type="button" class="btn btn-outline-secondary me-1"
+                  routerLink="/user-management/user-role">Back</button>
+                <button type="submit" id="addContact-btn" class="btn btn-outline-primary"
+                  (click)="updatePermission()">Update</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,228 @@
+<div class="modal-content">
+  <div class="modal-header py-2">
+    <h5 class="modal-title">Update Ticket - {{complaintDetails?.Number}}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeModel()"></button>
+  </div>
+  <form novalidate [formGroup]="complaintUpdateFormGroup" (ngSubmit)="onSubmit()" id="complaint-form">
+    <div class="modal-body">
+      <div class="row g-2">
+        <div class="col-lg-12 mt-2">
+          <label class="">Type</label>
+
+          <div role="group" aria-label="Basic radio toggle button group " style="width: 100%;"
+            class="btn-group btn-group-sm">
+            <a class="btn btn-outline-primary" [class.active]="true" aria-current="page"> {{showMainCat}}
+            </a>
+
+          </div>
+        </div>
+        <!-- Remove catogory filed if Other -->
+        <ng-container *ngIf="!removeCategories">
+          <div class="col-lg-6">
+            <div class="">
+              <div class="">
+                <label class="form-label form-label-sm">Select Categroy</label>
+                <ng-select [clearable]="false" formControlName="ClassificationHeadId" [items]="_categroyDropdownList"
+                  bindLabel="Text" bindValue="Value" name="Groups" (change)="onChangeCategory($event)"
+                  [ngClass]="{ 'is-invalid': submitted && f.ClassificationHeadId.errors }">
+                </ng-select>
+                <div *ngIf="submitted && f.ClassificationHeadId.errors" class="invalid-feedback">
+                  <div *ngIf="f.ClassificationHeadId.errors"> Categroy is required
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="">
+              <div class="">
+                <label class="form-label form-label-sm">Select Subcategory</label>
+                <ng-select class="" [clearable]="false" formControlName="ClassificationSubHeadId"
+                  [items]="_subCategroyDropdownList" bindLabel="Text" bindValue="Value" name="Groups"
+                  [ngClass]="{ 'is-invalid': submitted && f.ClassificationSubHeadId.errors }"></ng-select>
+                <div *ngIf="submitted && f.ClassificationSubHeadId.errors" class="invalid-feedback">
+                  <div *ngIf="f.ClassificationSubHeadId.errors"> Categroy is required
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+
+
+        <!-- only show product quality -->
+        <div [ngClass]="{'col-lg-6':!removeCategories,'col-lg-12':removeCategories}">
+          <div class="mb-3">
+            <label for="Priority" class="form-label">Complaint Priority</label>
+
+            <ng-select class="" [clearable]="false" formControlName="Priority" [items]="_priorityList" bindLabel="Text"
+              bindValue="Value" name="Groups" [ngClass]="{ 'is-invalid': submitted && f.Priority.errors }"></ng-select>
+            <div *ngIf="submitted && f.Priority.errors" class="invalid-feedback">
+              <div *ngIf="f.Priority.errors.min"> Complaint Priority is required
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div [ngClass]="{'col-lg-6':!removeCategories,'col-lg-12':removeCategories}" *ngIf="!isStore">
+          <div class="mb-3">
+            <label for="_status" class="form-label">Complaint Status</label>
+            <ng-select class="" [clearable]="false" formControlName="Status" [items]="_status" bindLabel="Text"
+              bindValue="Value" name="Status" [ngClass]="{ 'is-invalid': submitted && f.Status.errors }"
+              (change)="checkStatus($event)"></ng-select>
+            <div *ngIf="submitted && f.Status.errors" class="invalid-feedback">
+              <div *ngIf="f.Status.errors"> Complaint Priority is required
+              </div>
+            </div>
+          </div>
+        </div>
+        <div [ngClass]="{'col-sm-6':!removeCategories,'col-lg-12':removeCategories}">
+          <div class="">
+            <label for="formFileSm" class="form-label">Attachment Files</label>
+            <div class="input-group">
+              <input (change)="onFileSelected($event)" formControlName="Attachment" id="formFileSm" type="file"
+                class="form-control">
+              <div *ngIf="fileValidationError" class="text-danger mt-2">
+                {{ fileValidationError }}
+              </div>
+
+              <!-- Display selected files -->
+              <!-- Display selected files -->
+              <div *ngIf="complaintUpdateFormGroup.attachmentFile?.length > 0">
+                <ul class="file-list">
+                  <li *ngFor="let file of complaintFormGroup.attachmentFile; let i = index" class="file-item">
+                    <span class="file-name">{{ file.name }}</span>
+                    <a class="text-danger pointer1 text-end mx-2" href="javascript:void(0)" (click)="removeFile(i)">
+                      <i class="fas fa-times"></i> Remove
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+            <div *ngIf="fileUrl?.length > 0">
+              <div class="row mt-2">
+                <div *ngFor="let file of fileUrl; let i = index" class="col-lg-1 col-sm-1 d-flex align-items-center">
+                  <a [href]="file" target="_blank" title="Open"
+                    style="border: 1px solid rgb(0, 170, 255); transition: border-color 0.8s;" (mouseover)="hover=true"
+                    (mouseout)="hover=false">
+                    <!-- Display a PDF icon if the file is a PDF -->
+                    <img *ngIf="file?.endsWith('.pdf')" src="assets/images/image-pdf.jpeg" alt="PDF icon"
+                      class="image-fluid" width="30" height="30">
+
+                    <!-- Display the image if it's a JPG, JPEG, or PNG file -->
+                    <img *ngIf="file?.endsWith('.jpg') || file?.endsWith('.jpeg') || file?.endsWith('.png')"
+                      [src]="file" alt="image" class="image-fluid" width="30" height="30">
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- only show product quality -->
+        <ng-container *ngIf="showScannerFields">
+          <div class="col-lg-6">
+            <div class="">
+              <div class="">
+                <label class="form-label form-label-sm">Scan Barcode</label>
+                <textarea id="textarea" maxlength="225" rows="2" class="form-control" formControlName="Bag"
+                  [ngClass]="{ 'is-invalid': submitted && f.Bag.errors }">
+              </textarea>
+                <div *ngIf="submitted && f?.Bag?.errors" class="invalid-feedback">
+                  <div *ngIf="f.Bag.errors">Bag is required</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </ng-container>
+        <div [ngClass]="{'col-sm-6':!removeCategories,'col-lg-12':removeCategories}">
+          <div class="">
+            <div><label for="formFileSm" class="form-label">Description</label>
+              <textarea id="textarea" maxlength="225" rows="4" cols="6" placeholder="Type..." class="form-control"
+                formControlName="Description" [ngClass]="{ 'is-invalid': submitted && f.Description.errors }">
+                            </textarea>
+              <div *ngIf="submitted && f.Description.errors" class="invalid-feedback">
+                <div *ngIf="f.Description.errors.required">Description Is Required</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+      <hr>
+      <div class="row mt-3" *ngIf="adminReply">
+        <!-- feedback -->
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="admindescription" class="form-label">Comments</label>
+            <div class="input-group">
+              <textarea type="text" formControlName="AdminDescription" id="admindescription" class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f.AdminDescription.errors }"></textarea>
+              <div *ngIf="submitted && f.AdminDescription.errors" class="invalid-feedback">
+                <div *ngIf="f.AdminDescription.errors"> Admin description is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div [ngClass]="{'col-sm-6':!removeCategories,'col-lg-12':removeCategories}">
+          <div class="">
+            <div>
+              <label for="formFileSm" class="form-label">Attach file</label>
+
+              <div class="compact-file-upload">
+                <input type="file" #fileInput multiple (change)="onFileSelected($event)" style="display: none;"
+                  accept="image/jpeg, image/png">
+
+                <div class="upload-columns">
+                  <div class="upload-col drop-col" [class.dragging]="isDragging" [class.hover-paste]="isHovering"
+                    (mouseenter)="onDropZoneEnter()" (mouseleave)="onDropZoneLeave()" (click)="triggerFileInput()">
+                    <div class="compact-drop-message">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <p>Drag & drop or click</p>
+                      <small>JPG/PNG ≤2MB</small>
+                      <div class="compact-paste-hint" *ngIf="isHovering">
+                        <i class="fas fa-paste"></i> Ctrl+V
+                      </div>
+                    </div>
+                  </div>
+                  <div class="upload-col file-list-col"
+                    *ngIf="complaintUpdateFormGroup.closedAttachmentFile.length > 0">
+                    <div class="compact-file-list">
+                      <div class="compact-file-item"
+                        *ngFor="let file of complaintUpdateFormGroup.closedAttachmentFile; let i = index">
+                        <div class="compact-file-info">
+                          <i class="fas {{getFileIcon(file)}}"></i>
+                          <div>
+                            <div class="compact-file-name">{{file.name}}</div>
+                            <div class="compact-file-size">{{formatSize(file?.size)}}</div>
+                          </div>
+                        </div>
+                        <button class="compact-remove-btn" (click)="removeFile(i)" title="Remove">
+                          <i class="fas fa-times"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="fileValidationError" class="text-danger fs-size-9 mt-2" style="font-size: 11px;">
+                  {{ fileValidationError }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer py-1" *ngIf="!isStore">
+      <button type="submit" [disabled]="isDisabled" class="btn btn-primary btn-sm">Send</button>
+      <button type="button" data-dismiss="modal" class="btn btn-secondary btn-sm" (click)="closeModel()">Close</button>
+    </div>
+  </form>
+</div>

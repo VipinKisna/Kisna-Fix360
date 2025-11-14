@@ -1,0 +1,387 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box d-flex align-items-center justify-content-between pb-3">
+        <h4 class="mb-0 font-size-18">Support</h4>
+        <div class="page-title-right">
+
+          <button (click)="refreshList()" class="btn btn-light btn-sm me-2 ms-2">
+            <i class="mdi mdi-refresh"></i>
+          </button>
+          <div class="btn-group mx-1" role="group" dropdown>
+            <button id="btnGroupVerticalDrop1" dropdownToggle type="button"
+              class="btn btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              Export <i class="mdi mdi-chevron-down"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" *dropdownMenu aria-labelledby="btnGroupVerticalDrop1">
+              <a class="dropdown-item" href="javascript:void(0);" (click)="exportReports(report.Id)"
+                *ngFor="let report of reportArray">{{report.TypeName}}</a>
+            </div>
+          </div>
+          <button type="button" *ngIf="hasPermision('ComplaintCreate')" class="btn btn-primary btn-sm"
+            data-bs-toggle="modal" data-bs-target=".bs-example-modal-center" (click)="centerDataModal()"><i
+              class="mdi mdi-plus align-middle me-1"></i>
+            Complaints
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <tabset class="nav-tabs nav-tabs-custom">
+            <tab heading="Open ({{complaintSummaryModel?.TotalOpenComplaints}})" (selectTab)="activeTab(10)"
+              [active]="activeTabIndex == 10">
+              <ng-template [ngTemplateOutlet]="TabContent"></ng-template>
+            </tab>
+            <tab heading="In Progress ({{complaintSummaryModel?.TotalInProgressComplaints}})"
+              (selectTab)="activeTab(30)" [active]="activeTabIndex == 30">
+              <ng-template [ngTemplateOutlet]="TabContent"></ng-template>
+            </tab>
+            <tab heading="Closed ({{complaintSummaryModel?.TotalClosedComplaints}})" (selectTab)="activeTab(20)"
+              [active]="activeTabIndex == 20">
+              <ng-template [ngTemplateOutlet]="TabContent"></ng-template>
+            </tab>
+            <tab heading="Reopen ({{complaintSummaryModel?.TotalReopenComplaints}})" (selectTab)="activeTab(40)"
+              [active]="activeTabIndex == 40">
+              <ng-template [ngTemplateOutlet]="TabContent"></ng-template>
+            </tab>
+          </tabset>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Tab Content -->
+<ng-template #TabContent>
+  <div class="row g-2 mt-2">
+    <div class="col-lg-2">
+      <div>
+        <div class="">
+          <span for="search">Search Ticket
+          </span>
+          <input type="text" placeholder="Search..." class="form-control form-control-sm"
+            [(ngModel)]="allComplaintSearchModel.SearchNumber" (input)="loadTableData()">
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="">
+        <span for="search">Select Priority
+        </span>
+        <ng-select class="" [clearable]="false" [(ngModel)]="allComplaintSearchModel.SearchComplaintPriority"
+          [items]="_priorityList" bindLabel="Text" bindValue="Value" name="Groups"
+          (change)="loadTableData()"></ng-select>
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="">
+        <span for="search">Category</span>
+        <ng-select class="" [clearable]="false" [(ngModel)]="allComplaintSearchModel.SearchClassificationId"
+          [items]="_complaintProblemList" bindLabel="Text" bindValue="Value" name="Groups"
+          (change)="loadTableData()"></ng-select>
+      </div>
+    </div>
+
+    <div class="col-lg-2" *ngIf="!isStore">
+      <div class="">
+        <span for="search">Store Code & Name</span>
+        <ng-select class="" [clearable]="false" [(ngModel)]="allComplaintSearchModel.SearchStoreId"
+          [items]="_storeList" bindLabel="Text" bindValue="Value" name="Groups"
+          (change)="loadTableData()"></ng-select>
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="">
+        <span for="search">Aom</span>
+
+        <ng-select class="" [clearable]="false" [(ngModel)]="allComplaintSearchModel.SearchAOMId"
+          [items]="availableAomList" bindLabel="Text" bindValue="Value" name="Groups"
+          (change)="loadTableData()"></ng-select>
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="">
+        <span for="search">Zone</span>
+        <ng-select class="" [clearable]="false" [(ngModel)]="allComplaintSearchModel.SearchZoneName"
+          [items]="availableStoreZoneList" bindLabel="Text" bindValue="Value" name="Groups"
+          (change)="loadTableData()"></ng-select>
+      </div>
+    </div>
+    <div class="col-xxl-1 col-lg-2">
+      <span for="search">From Date </span>
+      <div class="input-group clockpicker">
+        <input bsDatepicker class="form-control input-sm" autocomplete="off" name="FormDate"
+          [(ngModel)]="selectedFormDate" (input)="formatDateInput($event)" [bsConfig]="{ dateInputFormat: 'DD-MM-YYYY'}"
+          (ngModelChange)="dateFormRangeChanged($event)" />
+      </div>
+    </div>
+
+    <div class="col-xxl-1 col-lg-2">
+      <span for="search">To Date</span>
+      <div class="input-group clockpicker">
+        <input bsDatepicker class="form-control input-sm" [disabled]="!selectedFormDate" autocomplete="off"
+          name="ToDate" [minDate]="minDate" [(ngModel)]="selectedToDate" (ngModelChange)="dateToRangeChanged($event)"
+          (input)="formatDateInput($event)" [bsConfig]="{ dateInputFormat: 'DD-MM-YYYY'}" />
+      </div>
+    </div>
+
+  </div>
+  <div class="mt-3" style="overflow-x: auto ;">
+    <table class="table align-middle table-hover" id="userList-table">
+      <thead class="table-light">
+        <tr>
+          <th class="text-nowrap">Log</th>
+          <th class="text-nowrap" *ngIf="allComplaintSearchModel.SearchComplaintStatus == 20 && isStore">Feedback/Reopen
+          </th>
+          <th class="text-nowrap"
+            *ngIf="hasPermision('ComplaintEdit') && !isStore && allComplaintSearchModel.SearchComplaintStatus != 20">
+            Action</th>
+
+          <th class="text-nowrap">Tickit Number</th>
+          <th class="text-nowrap">Priority</th>
+          <th class="text-nowrap">Status</th>
+          <th class="text-nowrap">Raised By</th>
+          <th class="text-nowrap">Raised Date & Time</th>
+          <th class="text-nowrap" *ngIf="allComplaintSearchModel.SearchComplaintStatus == 20">Closed Date & Time</th>
+
+          <th class="text-nowrap">Store Code & Name</th>
+          <th class="text-nowrap">Category</th>
+          <th class="text-nowrap">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="complaintList.DataList.length == 0" class="text-center">
+          <td colspan="12" class="text-primary">No Complaints!</td>
+        </tr>
+        <tr *ngFor="let item of complaintList.DataList;let index=index">
+
+
+          <td>
+            <span class="info-button" (click)="openActivityLog(item.Id)" title="Activity log">
+              <i class="fas fa-info-circle"></i>
+            </span>
+          </td>
+
+          <td *ngIf="allComplaintSearchModel.SearchComplaintStatus == 20 && isStore">
+            <ul class="list-unstyled hstack gap-1 mb-0" *ngIf="item.FeedbackRank == 0">
+              <li data-bs-toggle="tooltip" data-bs-placement="top" *ngIf="hasPermision('ComplaintEdit')" title="reopen">
+                <a class="btn btn-sm btn-soft-info" (click)="reOpen(item.Id,reopen)">
+                  <i class="mdi mdi-reload"></i>
+                </a>
+              </li>
+              <li data-bs-toggle="tooltip" data-bs-placement="top" *ngIf="hasPermision('ComplaintEdit')"
+                title="feedback">
+                <a href="javascript:void(0);" (click)="openFeedback(item.Id)" data-bs-toggle="modal"
+                  class="btn btn-sm btn-soft-info"><i class="mdi mdi-comment-outline"></i></a>
+              </li>
+            </ul>
+          </td>
+
+          <td *ngIf="hasPermision('ComplaintEdit') && !isStore && allComplaintSearchModel.SearchComplaintStatus != 20">
+            <ul class="list-unstyled hstack gap-1 mb-0">
+              <li data-bs-toggle="tooltip" data-bs-placement="top" *ngIf="hasPermision('ComplaintEdit')" title="edit">
+                <a class="btn btn-sm btn-soft-info" (click)="updateComplaintModal(item.Id)">
+                  <i class="mdi mdi-pencil-outline"></i>
+                </a>
+              </li>
+              <li data-bs-toggle="tooltip" data-bs-placement="top" *ngIf="hasPermision('ComplaintEdit')"
+                title="transfer">
+                <a href="javascript:void(0);" (click)="transferComplaint(item.Id)" data-bs-toggle="modal"
+                  class="btn btn-sm btn-soft-info"><i class="mdi mdi-transfer"></i></a>
+              </li>
+            </ul>
+          </td>
+
+
+          <td class="text-nowrap" *ngIf="hasPermision('ComplaintEdit')">
+            <a title="view" class="text-primary me-2" [routerLink]="['/complaints/view']"
+              [queryParams]="{compaintId : item.Id}">{{item.Number}}
+            </a>
+          </td>
+          <td class="text-nowrap" *ngIf="!hasPermision('ComplaintEdit')">
+            <span>{{item.Number}}</span>
+          </td>
+
+          <td> <span [ngClass]="getPriorityClass(item.Priority)">
+              {{ item.PriorityName }}
+            </span></td>
+          <td *ngIf="!item.IsProgress"><span [ngClass]="getStatusClass(item.Status)">
+              {{ item.StatusName }}
+            </span></td>
+          <td *ngIf="item.IsProgress">
+            <span
+              style="background-color: #FFEB3B; color: black; padding: 5px 10px; border-radius: 12px; font-weight: bold;">
+              InProgress
+            </span>
+          </td>
+          <td>{{item.UserName}}</td>
+          <td class="text-nowrap">{{item.RaisedDate | date: 'd MMM, y, h:mma'}}</td>
+
+          <td class="text-nowrap" *ngIf="allComplaintSearchModel.SearchComplaintStatus == 20">{{item.CloseDate | date:
+            'd MMM, y, h:mma'}}</td>
+          <td class="text-nowrap">
+            <span *ngIf="!showMore[index]">{{ getLimitedWords(item?.StoreName, 1) }}</span>
+            <span *ngIf="showMore[index]">{{ item?.StoreName }}</span>
+            <span *ngIf="shouldShowToggle(item?.StoreName)" (click)="toggleShowMore(index)"
+              [ngClass]="{'text-danger': showMore[index], 'text-primary': !showMore[index]}">
+            </span>
+          </td>
+          <td class="text-nowrap">
+            <span *ngIf="!showMore[index]">{{ getLimitedWords(item?.Classification, 2) }}</span>
+            <span *ngIf="showMore[index]">{{ item?.Classification }}</span>
+            <span *ngIf="shouldShowToggle(item?.Classification)" (click)="toggleShowMore(index)"
+              [ngClass]="{'text-danger': showMore[index], 'text-primary': !showMore[index]}">
+            </span>
+          </td>
+          <td class="text-nowrap">
+            <span *ngIf="!showMore[index]">{{ getLimitedWords(item?.Description, 2) }}</span>
+            <span *ngIf="showMore[index]">{{ item?.Description }}</span>
+            <span *ngIf="shouldShowToggle(item?.Description)" (click)="toggleShowMore(index)"
+              [ngClass]="{'text-danger': showMore[index], 'text-primary': !showMore[index]}">
+            </span>
+          </td>
+
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+
+  <div class="row justify-content-between align-items-center" *ngIf="complaintList.DataList.length > 0">
+    <div class="col-md-6 col-lg-4">
+      <p class="text-muted mb-0">
+        <pagination #pagination [totalItems]="complaintList.RecordsTotal" [(ngModel)]="searchModel.page"
+          [itemsPerPage]="searchModel.pageSize" [maxSize]="10" [boundaryLinks]="true" previousText="&lsaquo;"
+          nextText="&rsaquo;" (pageChanged)="pageChanged($event)">
+        </pagination>
+      </p>
+    </div>
+    <div class="col-md-6 col-lg-4 text-md-end">
+      <ul class="pagination justify-content-md-end mb-2 align-items-center">
+        <li class="page-item disabled">
+          <p class="text-muted mb-0 me-2">
+            Showing
+            <b>{{ complaintList?.StartIndex }}</b> to
+            <b>{{ complaintList?.EndIndex }}</b> of
+            <b>{{ complaintList?.RecordsTotal }}</b> entries
+          </p>
+        </li>
+        <li class="page-item">
+          <div class="form-group mb-0">
+            <select class="form-control" id="itemsPerPage" [(ngModel)]="searchModel.pageSize"
+              (change)="onItemsPerPageChange($event)">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="70">70</option>
+              <option value="100">100</option>
+              <option value="150">150</option>
+            </select>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Tab Content -->
+<ng-template #TabContent1>
+  <div class="row g-2 mt-2">
+    <div class="col-lg-3">
+      <div>
+        <div class="">
+          <input type="text" placeholder="Search by request ID" class="form-control form-control-sm">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row  mt-2">
+    <div class="col-lg-12">
+      <div class="">
+        <div class="table-responsive">
+          <table class="table table-centered table-nowrap">
+            <thead class="table-light">
+              <tr>
+                <th>REQUEST ID & AWB</th>
+                <th>RAISED BY</th>
+                <th>CATEGORY - SUB CATEGORY</th>
+                <th>TICKET CREATED</th>
+                <th>LAST UPDATE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AB-019191</td>
+                <td>Jhon</td>
+                <td>Product</td>
+                <td>12-12-2024</td>
+                <td>30mins ago</td>
+                <td>
+                  <span class="badge bg-warning font-size-9 rounded-5 p-1">Pending</span>
+                </td>
+              </tr>
+              <tr>
+                <td>AB-019191</td>
+                <td>Jhon</td>
+                <td>Product</td>
+                <td>12-12-2024</td>
+                <td>30mins ago</td>
+                <td>
+                  <span class="badge bg-warning font-size-9 rounded-5 p-1">Pending</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row justify-content-md-between align-items-md-center">
+          <div class="col-sm-12 col-md-5">
+            <div class="dataTables_info mb-2 font-size-10" id="tickets-table_info" role="status" aria-live="polite">
+              Showing 21 to 30
+              of 60 entries
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #reopen>
+  <div class="modal-md"></div>
+  <div class="modal-content">
+    <div class="modal-header py-2">
+      <h5 class="modal-title" id="reopenid">Re open</h5>
+      <button type="button" class="btn-close" (click)="closeModel()"></button>
+    </div>
+    <div class="modal-body">
+
+      <form (ngSubmit)="submitReopen()" #createUserForm="ngForm" autocomplete="off"
+        class="needs-validation createContact-form" id="createContact-form" novalidate>
+        <div class="row">
+          <div class="col-lg-12 mb-3">
+            <label for="Name-input" class="form-label">Remark</label>
+            <input type="text" id="Name-input" class="form-control" placeholder="Enter remark" name="Name"
+              [(ngModel)]="reopenremark" required #remarkInput="ngModel" />
+            <div *ngIf="remarkInput.invalid && remarkInput.touched" class="invalid-feedback">Please enter a remark.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="text-end">
+            <button type="submit" [disabled]="isDisabled" id="addContact-btn" class="btn btn-primary btn-sm"
+              [disabled]="createUserForm.invalid">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</ng-template>

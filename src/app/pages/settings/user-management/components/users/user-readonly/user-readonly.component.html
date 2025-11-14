@@ -1,0 +1,92 @@
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-body">
+            <div class="row align-items-baseline">
+                <div class="col-sm-12">
+                    <div class="page-title-box d-flex align-items-baseline justify-content-between">
+                        <h4 class="mb-0 font-size-18">PROFILE</h4>
+                        <button class="btn btn-sm btn-soft-info" (click)="navigateToUserEdit()">
+                            Edit
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row table-profile">
+                <div class="col-sm-12">
+                    <div class="card overflow-hidden">
+                        <div class="bg-primary-subtle">
+                            <div class="row">
+                                <div class="col-7">
+                                    <div class="text-primary p-3">
+                                        <h5 class="text-primary">Welcome Back !</h5>
+                                        <p>{{_userDetails?.Name}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-5 align-self-end">
+                                    <img src="assets/images/profile-img.png" alt="" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body pt-0">
+                            <div class="row mt-3">
+                                <div class="col-sm-12">
+                                    <div class="row mb-3">
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Name : </strong> <span
+                                                    class="badge badge-soft-primary p-1">{{_userDetails?.Name}}</span>
+                                        </div>
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Email : </strong> <span
+                                                    class="badge badge-soft-primary p-1">{{_userDetails?.EmailAddress}}</span>
+                                            </p>
+                                        </div>
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Mobile : </strong> <span
+                                                    class="badge badge-soft-primary p-1">{{_userDetails?.MobileNumber}}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Password : </strong> <span
+                                                    class="badge badge-soft-primary p-1">{{_userDetails?.Password}}</span>
+                                            </p>
+                                        </div>
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Active : </strong>
+                                                <i *ngIf="_userDetails.Active" class="bx bx-check text-primary"
+                                                    style="font-size: 22px;"></i>
+                                                <i *ngIf="!_userDetails.Active" class="bx bx-x text-danger"
+                                                    style="font-size: 22px;"></i>
+                                            </p>
+                                        </div>
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Role : </strong> <span
+                                                    class="text-white badge  bg-primary p-1 rounded-3">{{_userDetails?.UserRoleName}}</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+
+
+                                        <div class="col-4">
+                                            <p class="card-text"><strong>Store : </strong> <span
+                                                    *ngFor="let storeName of _userDetails.StoreNames"
+                                                    class="text-white badge  bg-primary p-1 rounded-3">{{storeName}}</span>
+                                            </p>
+                                        </div>
+                                        <div class="col-4" *ngIf="!isStore">
+                                            <p class="card-text"><strong>Department : </strong> <span
+                                                    class="text-white badge bg-success p-1 rounded-3"></span>{{_userDetails?.DepartmentName}}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

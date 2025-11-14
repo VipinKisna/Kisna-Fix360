@@ -1,0 +1,188 @@
+<form novalidate [formGroup]="momFormGroup" (ngSubmit)="onSubmit()">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body border-bottom py-2">
+            <div class="d-flex align-items-center">
+              <h5 class="mb-0 card-title flex-grow-1">Update Mom</h5>
+              <div class="flex-shrink-0 d-flex gap-1">
+                <button class="btn btn-soft-danger me-2 btn-sm" type="button" [routerLink]="['/mom']">
+                  <i class="mdi mdi-arrow-left"></i>
+                </button>
+                <button type="submit" class="btn btn-primary btn-sm" #submitButton>
+                  <i class="bx bx-loader bx-spin font-size-16 align-middle me-2" *ngIf="loadingButton"></i>
+                  <i class="bx bx-save" *ngIf="!loadingButton"></i>
+                  Update
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body border-bottom py-2">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="mobile" class="form-label">Meeting Date<span class="text-danger">*</span> </label>
+                  <input type="date" formControlName="MeetingDate" [value]="momFormGroup.get('MeetingDate')?.value"
+                    class="form-control form-control-sm"
+                    [ngClass]="{ 'is-invalid': submitted && f.MeetingDate.errors }" />
+                  <div *ngIf="submitted && f.MeetingDate?.errors" class="invalid-feedback">
+                    <div *ngIf="f.MeetingDate?.errors?.required">Date Is required
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="store" class="form-label"> Supervisor<span class="text-danger">*</span></label>
+                  <ng-select formControlName="supervisor" [clearable]="false"
+                    [items]="AvilableSupervisorList" bindLabel="Text" bindValue="Value" name="store"
+                    [ngClass]="{ 'is-invalid': submitted && f.supervisor.errors }"></ng-select>
+                  <div *ngIf="submitted && f.supervisor.errors" class="invalid-feedback">
+                    <div *ngIf="f.supervisor.errors">plase select supervisor Is required
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="store" class="form-label">Store<span class="text-danger">*</span></label>
+                  <ng-select formControlName="StoreName" [clearable]="false"
+                    [items]="AvilableStoreModel " bindLabel="Text" bindValue="Value" name="store"
+                    (change)="getManagers($event.Value)"
+                    [ngClass]="{ 'is-invalid': submitted && f.StoreName.errors }"></ng-select>
+                  <div *ngIf="submitted && f.StoreName.errors" class="invalid-feedback">
+                    <div *ngIf="f.StoreName.errors.required"> Store Name Is required</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="store" class="form-label"> AOM</label>
+
+                  <ng-select formControlName="Aom" [clearable]="false" [items]="availableStoreWiseManagers "
+                    bindLabel="Text" bindValue="Value" name="store"></ng-select>
+
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="FPRControl" class="form-label"> FPR</label>
+                  <ng-select formControlName="FPRControl" [placeholder]="'select fpr'" [clearable]="false"
+                    [items]="AvilableFPRModel" bindLabel="Text" bindValue="Value">
+                  </ng-select>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="name" class="form-label"> FRN Owner</label>
+                  <ng-select formControlName="FRNOwner" [placeholder]="'select fpr'" [clearable]="false"
+                    [items]="FRNOwner" bindLabel="Text" bindValue="Value" name="name"></ng-select>
+
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="name" class="form-label"> Attendees</label>
+                  <ng-select formControlName="Attendes" [placeholder]="'Select Attendees'" (keyup)="someAction($event)"
+                    [addTag]="addOption" [hideSelected]="true" name="options" id="options" multiple="true"
+                    bindLabel="label" [(ngModel)]="model">
+                  </ng-select>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div>
+                  <label for="mobile" class="form-label">Discussion Points<span class="text-danger">*</span></label>
+                  <div
+                    *ngIf="(submitted && discussionArray.length == 0) || (isDiscissionsReqiured && !DiscussionPoint) || !Remarks">
+                    <div *ngIf="discussionArray.length == 0 && submitted || isDiscissionsReqiured"><span
+                        class="text-danger" style="display: block;
+                      width: 100%;
+                      margin-top: 0.1rem;
+                      font-size: 80%;
+                      color: red;">Discussion Points Is required</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="card border border-primary">
+                      <div class="card-body">
+
+                        <div class="row">
+                          <div class="d-flex justify-content-end">
+                            <a (click)="resetField()" class="btn btn-sm mx-1 btn-soft-danger rounded-3">
+                              <i class="bx bx-reset"></i>
+                            </a>
+                            <a (click)="addField()" class="btn btn-sm btn-soft-success rounded-3">
+                              <i class="bx bx-plus-circle"></i>
+                            </a>
+
+                          </div>
+                          <div class="col-lg-6">
+                            <label for="name">Discussion Point</label>
+                            <textarea [ngModelOptions]="{standalone: true}" rows="4" cols="150"
+                              [(ngModel)]="DiscussionPoint" name="DiscussionPoint" class="form-control"></textarea>
+                          </div>
+                          <div class="col-lg-4">
+                            <label for="subject">Remarks </label>
+
+                            <ckeditor [(ngModel)]="editorContent" [ngModelOptions]="{standalone: true}"
+                              [editor]="Editor" [config]="editorConfig" [style]="{ height: '100px' }"
+                              (ready)="onEditorReady($event)">
+                            </ckeditor>
+
+                          </div>
+                          <div class="col-lg-2">
+                            <label for="email">Status</label>
+                            <ng-select [ngModelOptions]="{standalone: true}"
+                              [items]="AvailableWorkStatus" [(ngModel)]="WorkStatus" name="WorkStatus"
+                              [placeholder]="'Select Status'" [clearable]="false" bindLabel="Text" bindValue="Value"
+                              name="staus"></ng-select>
+                          </div>
+                        </div>
+                        <div class="row mt-2">
+                          <div class="col-md-12">
+                            <table class="table table-success border-dark table-sm table-bordered">
+                              <thead>
+                                <tr>
+                                  <th class="text-center">#</th>
+                                  <th class="text-center">Discussion Points</th>
+                                  <th class="text-center">Status</th>
+                                  <th class="text-center">Remarks</th>
+                                  <th class="text-center">Action</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let group of discussionArray; let i = index">
+                                  <td>{{ i + 1 }}</td>
+                                  <td>{{ group.Points }}</td>
+                                  <td>{{ group?.WorkStatusInString ?? group?.WorkStatusId}}</td>
+                                  <td [innerHtml]="group.Remarks"></td>
+                                  <td class="text-center">
+                                    <div class="d-flex justify-content-center">
+                                      <a (click)="removeField(i)" class="btn btn-sm mx-2 btn-danger rounded-3">
+                                        <i class="mdi mdi-delete-outline"></i>
+                                      </a>
+                                      <a (click)="editField(i)" class="btn btn-sm btn-primary rounded-3">
+                                        <i class="mdi mdi-pencil-outline"></i>
+                                      </a>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

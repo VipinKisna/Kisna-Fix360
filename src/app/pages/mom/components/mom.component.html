@@ -1,0 +1,293 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box d-flex align-items-center justify-content-between pb-3">
+        <h4 class="mb-0 font-size-18">Mom</h4>
+        <div class="page-title-right">
+          <button (click)="refreshList()" class="btn btn-light btn-sm me-2">
+            <i class="mdi mdi-refresh"></i>
+          </button>
+          <button class="btn btn-soft-info btn-sm me-2" (click)="exportXml()" *ngIf="hasPermision('MOMRead')">
+            <i class="bx bx-loader bx-spin font-size-16 align-middle me-2" *ngIf="loadingXMLButton"></i>
+            Export Excel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+
+          <div class="">
+            <div class="row g-2">
+              <div class="col-lg-3 mb-2">
+                <ng-select [clearable]="true" [items]="dropdownListModel.AvilableStoreModel " bindLabel="Text"
+                  bindValue="Value" [placeholder]="'select store'" name="store" [(ngModel)]="searchModel.SearchStoreId"
+                  (change)="getStoreFilterList()"></ng-select>
+              </div>
+              <div class="col-lg-3 mb-2">
+                <input type="text" id="rangeCalendarTimeRight" class="form-control form-control-sm"
+                  placeholder="Apply Date Range"
+                  style="box-shadow: none; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" readonly
+                  ngxDaterangepickerBootstrap [(ngModel)]="selectedRangeCalendarTimeRight" [drops]="dropsDown"
+                  [opens]="opensRight" [locale]="localeTime" [ranges]="ranges" [timePicker]="false"
+                  [timePickerSeconds]="false" [timePicker24Hour]="false" [showCustomRangeLabel]="true"
+                  [showCancel]="true" [linkedCalendars]="true" [alwaysShowCalendars]="false"
+                  [showRangeLabelOnInput]="false" [keepCalendarOpeningWithRange]="false" [isTooltipDate]="isTooltipDate"
+                  [isCustomDate]="isCustomDate" [isInvalidDate]="isInvalidDate"
+                  (datesUpdated)="datesUpdatedRange($event)" aria-describedby="rangeCalendarTimeRightDesc" />
+              </div>
+              <div class="col-lg-6 text-end" *ngIf="hasPermision('MOMCreate')">
+                <button [routerLink]="['create']" type="button" class="btn btn-primary btn-sm addContact-modal mb-2">
+                  <i class="mdi mdi-plus me-1"></i>Create mom</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle table-nowrap table-hover dt-responsive nowrap w-100" id="momList-table">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">#</th>
+
+                  <th scope="col">Created On</th>
+                  <th scope="col">Store Name</th>
+                  <th scope="col">Meeting Date</th>
+                  <th scope="col">Updated On</th>
+                  <th scope="col">Supervisor Name</th>
+                  <th scope="col">AOM</th>
+                  <th scope="col">Created By</th>
+                  <th scope="col">Discussion Point</th>
+                  <th scope="col">FRN Owner</th>
+                  <th scope="col">FPR</th>
+                  <th scope="col">Attendees</th>
+                  <th scope="col" *ngIf="hasPermision('MOMDelete') || hasPermision('MOMEdit')">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="momModel.DataList.length == 0" class="text-center">
+                  <td colspan="12">MOM not found</td>
+                </tr>
+                <tr *ngFor="let mom of momModel.DataList;let index=index">
+                  <td>{{ index+1 }}</td>
+                  <td>{{ mom.CreatedOnUtc | date:'dd-MM-yyyy hh:mm a'}}</td>
+                  <td>{{ mom.StoreName }}</td>
+                  <td>{{ mom.MeetingDate | date:'dd-MM-yyyy'}}</td>
+                  <td>{{ mom.UpdatedOnUtc | date:'dd-MM-yyyy hh:mm a'}}</td>
+                  <td>{{ mom.SupervisorName }}</td>
+                  <td>{{ mom.AOMName }}</td>
+                  <td>{{ mom?.CreatedBy }}</td>
+                  <td>
+                    <i class="bx bx-show-alt font-size-16 p-3"
+                      (click)="discussionPointsModal(mom.DiscussionPoints, DiscussionPointsModal)" tooltip="View Points"
+                      style="cursor: pointer;"></i>
+                  </td>
+                  <td>{{ mom.FRNOwner }}</td>
+                  <td>{{ mom.FPRInString }}</td>
+                  <td>
+                    <ng-container *ngIf="mom?.Attendees; else noAttendees">
+                      <ng-container *ngIf="mom?.Attendees.trim(); else noAttendeesNames">
+                        <ng-container *ngFor="let attendee of mom.Attendees.split(','); let i = index">
+                          <span *ngIf="i < 2" class="badge badge-soft-info me-1">
+                            {{ attendee.trim() }}
+                          </span>
+                        </ng-container><br>
+                        <ng-container *ngIf="mom.Attendees.split(',').length > 2">
+                          <span class="badge badge-info me-1" style="cursor: pointer;color: blue;"
+                            (click)="showAttendeeList(mom.Attendees,attendeeListModal)">
+                            +{{ mom.Attendees.split(',').length - 2 }} more
+                          </span>
+                        </ng-container>
+                      </ng-container>
+                      <ng-template #noAttendeesNames>
+                        <span>No attendees</span>
+                      </ng-template>
+                    </ng-container>
+                    <ng-template #noAttendees>
+                      <span>No attendees</span>
+                    </ng-template>
+                  </td>
+
+                  <td *ngIf="hasPermision('MOMDelete') || hasPermision('MOMEdit')">
+                    <ul class="list-unstyled hstack gap-1 mb-0">
+                      <li *ngIf="hasPermision('MOMEdit')" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit">
+                        <a [routerLink]="['edit']" [queryParams]="{id:mom.Id}" class="btn btn-sm btn-soft-info">
+                          <i class="mdi mdi-pencil-outline"></i>
+                        </a>
+                      </li>
+                      <li *ngIf="hasPermision('MOMEdit')" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="send Mail">
+                        <a href="javascript:void(0);" data-bs-toggle="modal" class="btn btn-sm btn-soft-success"
+                          (click)="mailpopup(mom.Id,mailModal)"><i class="bx bx-mail-send"></i></a>
+                      </li>
+                      <li *ngIf="hasPermision('MOMDelete')" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Delete">
+                        <a href="javascript:void(0);" data-bs-toggle="modal" class="btn btn-sm btn-soft-danger"
+                          (click)="deleteMom(mom.Id)"><i class="mdi mdi-delete-outline"></i></a>
+                      </li>
+
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row justify-content-between align-items-center" *ngIf="momModel.DataList.length > 0">
+            <div class="col-md-6 col-lg-4">
+              <p class="text-muted mb-0">
+                <pagination #pagination [totalItems]="momModel.RecordsTotal" [(ngModel)]="searchModel.page"
+                  [itemsPerPage]="searchModel.pageSize" [maxSize]="10" [boundaryLinks]="true" previousText="&lsaquo;"
+                  nextText="&rsaquo;" (pageChanged)="pageChanged($event)">
+                </pagination>
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-4 text-md-end">
+              <ul class="pagination justify-content-md-end mb-2 align-items-center">
+                <li class="page-item disabled">
+                  <p class="text-muted mb-0 me-2">
+                    Showing
+                    <b>{{ momModel?.StartIndex }}</b> to
+                    <b>{{ momModel?.EndIndex }}</b> of
+                    <b>{{ momModel?.RecordsTotal }}</b> entries
+                  </p>
+                </li>
+                <li class="page-item">
+                  <div class="form-group mb-0">
+                    <select class="form-control" id="itemsPerPage" [(ngModel)]="searchModel.pageSize"
+                      (change)="onItemsPerPageChange($event)">
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="70">70</option>
+                      <option value="100">100</option>
+                      <option value="150">150</option>
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #DiscussionPointsModal>
+  <div class="modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newStoreModalLabel">Discussion Points</h5>
+        <button type="button" class="btn-close" (click)="modalRef.hide()"></button>
+
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col d-flex justify-content-end">
+            <button class="btn btn-soft-primary m-2 btn-sm" (click)="printDiv()"><i class="bx bx-printer mx-1"></i>Print
+
+            </button>
+          </div>
+          <div class="col-md-12">
+            <div id="printableTable">
+              <table class="table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Discussion Points</th>
+                    <th>Remarks</th>
+                    <th>Status</th>
+
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let point of discussionPoints; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ point.Points }}</td>
+                    <td [innerHtml]="point.Remarks"></td>
+                    <td><span [ngClass]="getBadgeClass(point.WorkStatusInString)">{{ point.WorkStatusInString }}</span>
+                    </td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <iframe name="print_frame" width="0" height="0" frameborder="1" src="about:blank"></iframe>
+
+          </div>
+        </div>
+
+        <div class="col-lg-12 mt-3">
+          <div class="text-end">
+            <button type="button" class="btn btn-outline-secondary me-1" (click)="modalRef.hide()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #attendeeListModal>
+  <div class="modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newStoreModalLabel">Attendees</h5>
+        <button type="button" class="btn-close" (click)="modalRef.hide()"></button>
+
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12">
+            <ul class="list-group mx-3">
+              <li *ngFor="let name of attendeeList.split(',')" class="list-item my-1"><span class="p-2">{{name}}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-12 mt-3">
+          <div class="text-end">
+            <button type="button" class="btn btn-outline-secondary me-1" (click)="modalRef.hide()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #mailModal>
+  <div class="modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newStoreModalLabel">Email</h5>
+        <button type="button" class="btn-close" (click)="modalRef.hide()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="mb-3">
+              <label for="name" class="form-label">TO </label>
+              <ng-select [placeholder]="'Enter email id'" [addTag]="addOption" [hideSelected]="true" name="options"
+                id="options" multiple="true" (keyup)="someAction($event)" #mailListModel="ngModel" required
+                [(ngModel)]="mailList">
+              </ng-select>
+              <div *ngIf="invalidEmails.length > 0" class="text-danger mt-2">
+                Invalid Emails: {{ invalidEmails.join(', ') }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12 mt-3">
+          <div class="text-end">
+            <button type="button" class="btn btn-outline-secondary me-1" (click)="modalRef.hide()">Close</button>
+            <button type="button" class="btn btn-success me-1" [disabled]="mailListModel.invalid"
+              (click)="sendMail()">Send mail</button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

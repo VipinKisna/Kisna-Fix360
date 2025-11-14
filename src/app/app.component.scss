@@ -1,0 +1,21 @@
+::ng-deep ngx-ui-loader .ngx-loader-logo img {
+  animation: pulse 1.5s infinite ease-in-out;
+  border: 5px solid red !important;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

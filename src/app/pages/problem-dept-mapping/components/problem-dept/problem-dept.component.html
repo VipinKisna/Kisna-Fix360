@@ -1,0 +1,106 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="row mb-2 g-2 ">
+            <div class="col-6 ">
+              <h5 class="">Escaltion Matrix</h5>
+            </div>
+            <div class="col-6 text-end">
+              <button *ngIf="hasPermision('DeptProbCreate')" type="button" class="btn btn-primary btn-sm"
+                data-bs-toggle="modal" data-bs-target=".bs-example-modal-center" (click)="navigate()"><i
+                  class="mdi mdi-plus align-middle me-1"></i>
+                Map Department
+              </button>
+            </div>
+          </div>
+          <div class="row g-2 mt-1">
+            <div class="col-lg-3">
+              <div>
+                <div class="">
+                  <input type="text" placeholder="Search..." class="form-control form-control-sm"
+                    [(ngModel)]="complaintTypeSearchModel.Name" (input)="loadTableData()">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="table-responsive mt-2">
+            <table class="table align-middle table-nowrap table-hover dt-responsive nowrap w-100" id="userList-table">
+              <thead class="table-light">
+                <tr>
+                <tr>
+                  <th>#</th>
+                  <th scope="col" *ngIf="hasPermision('DeptProbEdit') || hasPermision('DeptProbDelete')">Action</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Departments</th>
+                  <th scope="col">Escalation User1 - Time(Hr)</th>
+                  <th scope="col">Escalation User2 - Time(Hr)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="problemsList.DataList.length == 0" class="text-center">
+                  <td colspan="8" class="text-primary">Problems not found!</td>
+                </tr>
+                <tr *ngFor="let user of problemsList.DataList;let index=index">
+
+                  <td>{{index+1}}</td>
+                  <td *ngIf="hasPermision('DeptProbEdit') || hasPermision('DeptProbDelete')">
+                    <a title="edit" class="btn btn-sm btn-soft-info me-2" *ngIf="hasPermision('DeptProbEdit')"
+                      (click)="update(user.CategoryId)">
+                      <i class="mdi mdi-pencil-outline"></i>
+                    </a>
+                    <a href="javascript:void(0);" data-bs-toggle="modal" *ngIf="hasPermision('DeptProbDelete')"
+                      title="delete" class="btn btn-sm btn-soft-danger me-2"
+                      (click)="deleteTypeById(user.CategoryId)"><i class="mdi mdi-delete-outline"></i></a>
+                  </td>
+                  <td>{{ user.Category }}</td>
+                  <td>{{ user?.Departments }}</td>
+                  <td>{{ user?.EsclationUserName1 }} - {{user?.TimeInHoursLevel1}}</td>
+                  <td>{{ user?.EsclationUserName2 }} - {{user?.TimeInHoursLevel2}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row justify-content-between align-items-center" *ngIf="problemsList.DataList.length > 0">
+            <div class="col-md-6 col-lg-4">
+              <p class="text-muted mb-0">
+                <pagination #pagination [totalItems]="problemsList.RecordsTotal"
+                  [(ngModel)]="complaintTypeSearchModel.page" [itemsPerPage]="complaintTypeSearchModel.pageSize"
+                  [maxSize]="10" [boundaryLinks]="true" previousText="&lsaquo;" nextText="&rsaquo;"
+                  (pageChanged)="pageChanged($event)">
+                </pagination>
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-4 text-md-end">
+              <ul class="pagination justify-content-md-end mb-2 align-items-center">
+                <li class="page-item disabled">
+                  <p class="text-muted mb-0 me-2">
+                    Showing
+                    <b>{{ problemsList?.StartIndex }}</b> to
+                    <b>{{ problemsList?.EndIndex }}</b> of
+                    <b>{{ problemsList?.RecordsTotal }}</b> entries
+                  </p>
+                </li>
+                <li class="page-item">
+                  <div class="form-group mb-0">
+                    <select class="form-control" id="itemsPerPage" [(ngModel)]="complaintTypeSearchModel.pageSize"
+                      (change)="onItemsPerPageChange($event)">
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="70">70</option>
+                      <option value="100">100</option>
+                      <option value="150">150</option>
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

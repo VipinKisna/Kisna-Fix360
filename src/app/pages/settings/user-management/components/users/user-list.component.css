@@ -1,0 +1,7 @@
+.front-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: solid black 1px;
+}

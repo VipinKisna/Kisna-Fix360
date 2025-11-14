@@ -1,0 +1,114 @@
+<div class="container-fluid">
+  <app-page-title title="user list" [breadcrumbItems]="breadCrumbItems"></app-page-title>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="">
+            <div class="row g-2">
+              <div class="col-lg-3 mb-2">
+                <input type="text" placeholder="Search..." class="form-control form-control-sm" id="searchTableList"
+                  [(ngModel)]="searchTerm" (input)="onSearchChange(searchTerm)">
+              </div>
+              <div class="col-lg-9 text-end" *ngIf="hasPermision('UserCreate')">
+
+                <button type="button" (click)="exportUsers()"
+                  class="btn btn-soft-info btn-sm addContact-modal mb-2 mx-2">
+                  <i class="bx bx-loader bx-spin font-size-16 align-middle me-2" *ngIf="loadingXMLButton"></i>
+                  Export</button>
+
+                <button [routerLink]="['create']" type="button" class="btn btn-primary btn-sm addContact-modal mb-2">
+                  <i class="mdi mdi-plus me-1"></i>User</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle table-nowrap table-hover dt-responsive nowrap w-100" id="userList-table">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col" *ngIf="hasPermision('UserDelete') || hasPermision('UserEdit')">Action</th>
+
+                  <th scope="col">Name</th>
+                  <th scope="col">Email Address</th>
+                  <th scope="col">Mobile Number</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Store Code & Name</th>
+                  <th scope="col">Active</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="userDataTableList.DataList.length == 0" class="text-center">
+                  <td colspan="6">Users not found</td>
+                </tr>
+                <tr *ngFor="let user of userDataTableList.DataList;let index=index">
+                  <td>{{ index+1 }}</td>
+                  <td *ngIf="hasPermision('UserDelete') || hasPermision('UserEdit')">
+                    <ul class="list-unstyled hstack gap-1 mb-0">
+                      <li *ngIf="hasPermision('UserEdit')" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Edit">
+                        <a [routerLink]="['edit']" [queryParams]="{id:user.Id}" class="btn btn-sm btn-soft-info">
+                          <i class="mdi mdi-pencil-outline"></i>
+                        </a>
+                      </li>
+                      <li *ngIf="hasPermision('UserDelete')" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Delete">
+                        <a href="javascript:void(0);" data-bs-toggle="modal" class="btn btn-sm btn-soft-danger"
+                          (click)="deleteUser(user.Id,user.UserRoleName)"><i class="mdi mdi-delete-outline"></i></a>
+                      </li>
+                    </ul>
+                  </td>
+
+                  <td>{{ user.Name }}</td>
+                  <td>{{ user.EmailAddress }}</td>
+                  <td>{{ user.MobileNumber }}</td>
+                  <td>{{user.UserRoleName}}</td>
+                  <td>{{ user.StoreName }}</td>
+                  <td>
+                    <i *ngIf="user.Active" class="bx bx-check text-primary" style="font-size: 22px;"></i>
+                    <i *ngIf="!user.Active" class="bx bx-x text-danger" style="font-size: 22px;"></i>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row justify-content-between align-items-center" *ngIf="userDataTableList.DataList.length > 0">
+            <div class="col-md-6 col-lg-4">
+              <p class="text-muted mb-0">
+                <pagination #pagination [totalItems]="userDataTableList.RecordsTotal" [(ngModel)]="searchModel.page"
+                  [itemsPerPage]="searchModel.pageSize" [maxSize]="10" [boundaryLinks]="true" previousText="&lsaquo;"
+                  nextText="&rsaquo;" (pageChanged)="pageChanged($event)">
+                </pagination>
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-4 text-md-end">
+              <ul class="pagination justify-content-md-end mb-2 align-items-center">
+                <li class="page-item disabled">
+                  <p class="text-muted mb-0 me-2">
+                    Showing
+                    <b>{{ userDataTableList?.StartIndex }}</b> to
+                    <b>{{ userDataTableList?.EndIndex }}</b> of
+                    <b>{{ userDataTableList?.RecordsTotal }}</b> entries
+                  </p>
+                </li>
+                <li class="page-item">
+                  <div class="form-group mb-0">
+                    <select class="form-control" id="itemsPerPage" [(ngModel)]="searchModel.pageSize"
+                      (change)="onItemsPerPageChange($event)">
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="70">70</option>
+                      <option value="100">100</option>
+                      <option value="150">150</option>
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

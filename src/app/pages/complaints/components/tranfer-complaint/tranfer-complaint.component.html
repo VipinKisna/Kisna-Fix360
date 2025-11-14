@@ -1,0 +1,70 @@
+<div class="modal-content">
+  <div class="modal-header py-2">
+    <h5 class="modal-title">Transfer Ticket - {{complaintDetails?.Number}}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeModel()"></button>
+  </div>
+  <form novalidate [formGroup]="complaintUpdateFormGroup" (ngSubmit)="onSubmit()" id="complaint-form">
+    <div class="modal-body">
+      <div class="row g-2">
+        <div class="col-lg-12 mt-2">
+          <label class="">Type</label>
+          <div role="group" aria-label="Basic radio toggle button group " style="width: 100%;"
+            class="btn-group btn-group-sm">
+            <a *ngFor="let type of _typeList" (click)="openCategoryDropDown(type)" class="btn btn-outline-primary"
+              [class.active]="selectedType === type?.Value" aria-current="page">{{type?.Text}}
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="">
+            <div class="">
+              <label class="form-label form-label-sm">Select Categroy</label>
+              <ng-select [clearable]="false" formControlName="ClassificationHeadId" [items]="_categroyDropdownList"
+                bindLabel="Text" bindValue="Value" name="Groups" (change)="onChangeCategory($event)"
+                [ngClass]="{ 'is-invalid': submitted && f.ClassificationHeadId.errors }">
+              </ng-select>
+              <div *ngIf="submitted && f.ClassificationHeadId.errors" class="invalid-feedback">
+                <div *ngIf="f.ClassificationHeadId.errors"> Categroy is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="">
+            <div class="">
+              <label class="form-label form-label-sm">Select Subcategory</label>
+              <ng-select class="" [clearable]="false" formControlName="ClassificationSubHeadId"
+                [items]="_subCategroyDropdownList" bindLabel="Text" bindValue="Value" name="Groups"
+                [ngClass]="{ 'is-invalid': submitted && f.ClassificationSubHeadId.errors }"></ng-select>
+              <div *ngIf="submitted && f.ClassificationSubHeadId.errors" class="invalid-feedback">
+                <div *ngIf="f.ClassificationSubHeadId.errors"> Categroy is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="">
+            <div><label for="formFileSm" class="form-label">Description</label>
+              <textarea id="textarea" maxlength="225" rows="2" class="form-control" formControlName="TransperRemark"
+                placeholder="please enter transfer remark..."
+                [ngClass]="{ 'is-invalid': submitted && f.TransperRemark.errors }">
+                            </textarea>
+              <div *ngIf="submitted && f.TransperRemark.errors" class="invalid-feedback">
+                <div *ngIf="f.TransperRemark.errors.required">Transper remark Is Required</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <hr>
+    </div>
+    <div class="modal-footer py-1" *ngIf="!isStore">
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      <button type="button" data-dismiss="modal" class="btn btn-secondary btn-sm" (click)="closeModel()">Close</button>
+    </div>
+  </form>
+</div>
